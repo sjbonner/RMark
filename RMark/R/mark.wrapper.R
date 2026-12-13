@@ -172,6 +172,7 @@ else
 #' @param model name of MARK model object stored externally
 #' @return None; side effect only to load object with name model (not name
 #' given to model)
+#' @export
 #' @author Jeff Laake
 #' @keywords utility
 load.model=function(model)

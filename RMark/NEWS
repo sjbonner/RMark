@@ -5,7 +5,6 @@ NEW FEATURES
 * Added models including 176,179-180,183-185. RMark now supports 136 of the 185 models in MARK. The remaining
 unsupprted models are little used models. The full list of supported models can be found by help("MARKmodels"). 
 
-
 * FletcherChat is now extracted from the output and stored in results object for the model.
 
 CHANGE

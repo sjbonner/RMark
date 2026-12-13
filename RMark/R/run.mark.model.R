@@ -166,7 +166,7 @@ delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
 # Windows operating system
   if(os=="mingw32")
   {
-  	 markpath=create_markpath()
+   markpath=getOption("RMark.markpath")
 	 if(is.null(markpath))
 	 {
 		 cat("mark.exe, mark32.exe or mark64.exe cannot be found. Add to system path or specify MarkPath object (e.g., MarkPath='C:/Programme/Mark'")

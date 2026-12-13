@@ -9,143 +9,145 @@ MARK models supported in RMark
 \details{
 {
 \preformatted{
-Mark#	ModelName
-1	CJS
-2	Recovery
-3	Burnham
-4	Known
-5	Closed
-7	Robust
-8	Barker
-9	Multistrata
-10	Brownie
-11	Jolly
-12	Huggins
-13	RDHuggins
-14	Pradel
-15	Pradsen
-16	Pradlambda
-17	Pradrec
-18	RDBarker
-19	POPAN
-21	MSLiveDead
-22	HetClosed
-23	FullHet
-24	Nest
-25	HugHet
-26	HugFullHet
-27	Occupancy
-28	RDOccupPE
-29	RDOccupPG
-30	RDOccupEG
-31	LinkBarker
-32	ORDMS
-33	CRDMS
-34	HCRDMS
-35	HetRDMS
-36	FHetRDMS
-37	HHetRDMS
-38	HFHetRDMS
-39	RDHet
-40	RDFullHet
-41	RDHHet
-42	RDHFHet
-43	RDBarkHug
-44	RDBarkHet
-45	RDBarkFHet
-46	RDBarkHHet
-47	RDBarkHFHet
-67	RDPdGClosed
-68	RDPdGHuggins
-69	RDPdGHet
-70	RDPdGFullHet
-71	RDPdGHugHet
-72	RDPdGHugFullHet
-79	RDPdLClosed
-80	RDPdLHuggins
-81	RDPdLHet
-82	RDPdLFullHet
-83	RDPdLHugHet
-84	RDPdLHugFullHet
-91	RDPdfClosed
-92	RDPdfHuggins
-93	RDPdfHet
-94	RDPdfFullHet
-95	RDPdfHugHet
-96	RDPdfHugFullHet
-103	ORDPdMS
-104	CRDMSOHug
-105	CRDMSOHet
-106	CRDMSOFHet
-107	OccupHet
-108	RDOccupHetPE
-109	RDOccupHetPG
-110	RDOccupHetEG
-111	OccupRNPoisson
-112	OccupRNNegBin
-113	2SpecOccup
-114	LogitNormalMR
-115	PoissonMR
-116	MSOccupancy
-117	OccupRPoisson
-118	OccupRNegBin
-119	ORDMSState
-120	IELogitNormalMR
-121	RDMSMisClass
-123	MultScalOcc
-124	RDMSOccRepro
-125	RDMSOccupancy
-126	RDMSOpenMisClass
-127	Densitypc
-128	DensityHet
-129	DensityFHet
-130	CJSMixture
-131	PradSenMix
-132	PradLambdaMix
-133	PradelRecMix
-134	LinkBarkMix
-135	CJSRandom
-136	LinkBarkRan
-137	2SpecConOccup
-138	BurnhamLDRE
-139	PMDead
-140	REDead
-141	RD2SpGEConOcc
-142	RDMSOpenMCSeas
-144	OccRelClos
-145	HugginsRE
-146	RDHugginsRE
-147	HRECRDMS
-148	RDPdGHugRE
-149	RDPdLHugRE
-150	RDPdfHugRE
-151	OccupancyRE
-152	RDOccupREPE
-153	RDOccupREPG
-154	RDOccupREEG
-155	KnownRE
-156	OccupancyFP
-157	RDOccupFPEG
-158	UnIdLogitNormalMR
-159	UnIdIELogitNormalMR
-160	UnIdPoissonMR
-161	DensityRanpc
-162	RDBarkHRE
-171	ZiUnIdPoissonMRwithin
-172	PoissonMRacross
-173	UnIdPoissonMRacross
-174	ZiUnIdPoissonMRacross
-175	RDMultScalOcc
-176	MSBarker
-177	NSpeciesOcc
-178	HidMarkov
-179	MSUncBarker
-180	MSUnc2Barker
-181	Multistate2RE
-182	Multistate3RE
-183	MSJollySeber
-184	RDMSOpenMCSeas2
-185	HMMMSJollySeber
+Models within an * do not have simulation option; FC mean Fletcher chat is available
+and MC means it is possible to compute median chat
+#	Name 
+1	CJS	FC	MC
+2	Recovery	FC	MC
+3	Burnham	FC	MC
+4	Known	FC	MC
+5	Closed	FC	MC
+7	Robust	FC	
+8	Barker	FC	MC
+9	Multistrata	FC	MC
+10	Brownie	FC	MC
+11	Jolly	FC	
+12	Huggins	FC	MC
+13	RDHuggins	FC	
+14	Pradel *	FC	
+15	Pradsen	FC	
+16	Pradlambda	FC	
+17	Pradrec	FC	
+18	RDBarker	FC	
+19	POPAN	FC	
+21	MSLiveDead		MC
+22	HetClosed	FC	MC
+23	FullHet	FC	MC
+24	Nest *		
+25	HugHet	FC	MC
+26	HugFullHet	FC	MC
+27	Occupancy	FC	MC
+28	RDOccupPE	FC	
+29	RDOccupPG	FC	
+30	RDOccupEG	FC	
+31	LinkBarker	FC	MC
+32	ORDMS		
+33	CRDMS		
+34	HCRDMS		
+35	HetRDMS		
+36	FHetRDMS		
+37	HHetRDMS		
+38	HFHetRDMS		
+39	RDHet	FC	
+40	RDFullHet	FC	
+41	RDHHet	FC	
+42	RDHFHet	FC	
+43	RDBarkHug	FC	
+44	RDBarkHet	FC	
+45	RDBarkFHet	FC	
+46	RDBarkHHet	FC	
+47	RDBarkHFHet	FC	
+67	RDPdGClosed		
+68	RDPdGHuggins		
+69	RDPdGHet		
+70	RDPdGFullHet		
+71	RDPdGHugHet		
+72	RDPdGHugFullHet		
+79	RDPdLClosed		
+80	RDPdLHuggins		
+81	RDPdLHet		
+82	RDPdLFullHet		
+83	RDPdLHugHet		
+84	RDPdLHugFullHet		
+91	RDPdfClosed		
+92	RDPdfHuggins		
+93	RDPdfHet		
+94	RDPdfFullHet		
+95	RDPdfHugHet		
+96	RDPdfHugFullHet		
+103	ORDPdMS *		
+104	CRDMSOHug *		
+105	CRDMSOHet *		
+106	CRDMSOFHet *		
+107	OccupHet	FC	MC
+108	RDOccupHetPE	FC	
+109	RDOccupHetPG	FC	
+110	RDOccupHetEG	FC	
+111	OccupRNPoisson	FC	MC
+112	OccupRNNegBin	FC	MC
+113	2SpecOccup *		
+114	LogitNormalMR		
+115	PoissonMR		
+116	MSOccupancy	FC	
+117	OccupRPoisson	FC	MC
+118	OccupRNegBin	FC	MC
+119	ORDMSState		
+120	IELogitNormalMR *		
+121	RDMSMisClass		
+123	MultScalOcc		MC
+124	RDMSOccRepro		
+125	RDMSOccupancy *		
+126	RDMSOpenMisClass		
+127	Densitypc *		
+128	DensityHet *		
+129	DensityFHet *		
+130	CJSMixture	FC	MC
+131	PradSenMix	FC	
+132	PradLambdaMix	FC	
+133	PradelRecMix	FC	
+134	LinkBarkMix	FC	MC
+135	CJSRandom	FC	MC
+136	LinkBarkRan	FC	MC
+137	2SpecConOccup		MC
+138	BurnhamLDRE	FC	MC
+139	PMDead	FC	MC
+140	REDead	FC	
+141	RD2SpGEConOcc		
+142	RDMSOpenMCSeas		
+144	OccRelClos	FC	MC
+145	HugginsRE	FC	MC
+146	RDHugginsRE	FC	
+147	HRECRDMS		
+148	RDPdGHugRE		
+149	RDPdLHugRE		
+150	RDPdfHugRE		
+151	OccupancyRE	FC	MC
+152	RDOccupREPE	FC	
+153	RDOccupREPG	FC	
+154	RDOccupREEG	FC	
+155	KnownRE	FC	
+156	OccupancyFP	FC	MC
+157	RDOccupFPEG	FC	
+158	UnIdLogitNormalMR		
+159	UnIdIELogitNormalMR *		
+160	UnIdPoissonMR		
+161	DensityRanpc *		
+162	RDBarkHRE	FC	
+171	ZiUnIdPoissonMRwithin		
+172	PoissonMRacross		
+173	UnIdPoissonMRacross		
+174	ZiUnIdPoissonMRacross		
+175	RDMultScalOcc		
+176	MSBarker		MC
+177	NSpeciesOcc *		
+178	HidMarkov		
+179	MSUncBarker		
+180	MSUnc2Barker		
+181	Multistate2RE	FC	
+182	Multistate3RE	FC	
+183	MSJollySeber	FC	
+184	RDMSOpenMCSeas2		
+185	HMMMSJollySeber		
 }
 }
 }

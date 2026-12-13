@@ -11,10 +11,16 @@ print_RMark.version <- function()
 	packageStartupMessage(hello)
 }
 
-.onAttach <- function(...) { 
+.onLoad <- function(...) { 
 	print_RMark.version()
 	checkForMark()
 }
+#' Create markpath
+#' 
+#' @return markpath to mark executable
+#' @export
+#' @author Jeff Laake
+#' @keywords utility
 
 create_markpath=function()
 {
@@ -116,6 +122,11 @@ checkForMark<-function()
   markpath=create_markpath()
 
   checkMarkVersion(markpath)
+  
+  op <- options()
+  op.RMark <- list(RMark.markpath=markpath)
+  toset <- !(names(op.RMark) %in% names(op))
+  if (any(toset)) options(op.RMark[toset])
   
 	invisible()
 }

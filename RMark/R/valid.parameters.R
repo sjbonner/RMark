@@ -9,6 +9,7 @@
 #' "S")
 #' @return Logical; TRUE if all parameters are acceptable and FALSE otherwise
 #' @author Jeff Laake
+#' @export
 #' @seealso \code{\link{setup.parameters}}, \code{\link{setup.model}}
 #' @keywords utility
 valid.parameters <-
