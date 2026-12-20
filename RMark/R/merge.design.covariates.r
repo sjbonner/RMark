@@ -108,7 +108,10 @@ merge_design.covariates<-function(ddl,df,bygroup=FALSE,bytime=TRUE)
      all.gt=paste(ddl$group,ddl$time,sep="")
      all.gt.df=paste(df$group,df$time,sep="")
      if(any(!all.gt%in%all.gt.df))
-         stop(paste("\n",substitute(df),"does not contain a group/time value for each group/time in design data"))
+         stop(paste("\n",substitute(df),"does not contain a group/time value for each group/time in design data\n"))
+     if(any(!all.gt.df%in%all.gt))
+         stop(paste("\n",substitute(df),"remove extra group/time values that are not in group/time in design data.\n 
+                    They cause problems with recent merge function in R.\n"))
   }
 #
 # Check to make sure there is no overlap in field names other than group & time
