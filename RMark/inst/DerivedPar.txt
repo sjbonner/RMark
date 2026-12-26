@@ -180,6 +180,9 @@ MarkNumber	dpar_label	Group	Strata	Occasion	OccNum	Session	SessNum
 102	N Population Size	NA	NA	FALSE	0	TRUE	nocc
 102	Lambda Population Change	NA	NA	FALSE	0	TRUE	nocc-1
 102	log(Lambda) Population Change	NA	NA	FALSE	0	TRUE	nocc-1
+104	N Population Size	TRUE	TRUE	FALSE	0	TRUE	nocc
+105	N Population Size	TRUE	TRUE	FALSE	0	TRUE	nocc
+106	N Population Size	TRUE	TRUE	FALSE	0	TRUE	nocc
 107	Occupancy	TRUE	FALSE	FALSE	0	FALSE	0
 108	gamma Probability Colonization	TRUE	FALSE	FALSE	0	TRUE	nocc-1
 108	lambda Rate of Change	TRUE	FALSE	FALSE	0	TRUE	nocc-1

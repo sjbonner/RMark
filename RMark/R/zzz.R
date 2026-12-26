@@ -11,7 +11,7 @@ print_RMark.version <- function()
 	packageStartupMessage(hello)
 }
 
-.onLoad <- function(...) { 
+.onAttach <- function(...) { 
 	print_RMark.version()
 	checkForMark()
 }
@@ -64,7 +64,7 @@ create_markpath=function()
       sapply(\(exec) Sys.which(exec))
     
     if(any(paths != ""))
-      markpath <- paths[1]
+      markpath <- paths[paths!=""][1]
   else
     packageStartupMessage("No mark executable found in user's path.")
   }
@@ -125,9 +125,9 @@ checkForMark<-function()
   
   op <- options()
   op.RMark <- list(RMark.markpath=markpath)
-  toset <- !(names(op.RMark) %in% names(op))
-  if (any(toset)) options(op.RMark[toset])
-  
+#  toset <- !(names(op.RMark) %in% names(op))
+#  if (any(toset)) options(op.RMark[toset])
+  options(op.RMark)
 	invisible()
 }
 

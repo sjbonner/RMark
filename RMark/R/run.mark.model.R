@@ -180,12 +180,12 @@ delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
 								 " v=",vcvfile, " r=",resfile, " batch threads=", threads,sep = ""),ignore.stdout=TRUE,ignore.stderr=TRUE)
 			 else
 				 system(paste(markpath, " i=",inputfile," o=", outfile,
-								 " v=",vcvfile, " r=",resfile, " threads=", threads,sep = ""),ignore.stderr=ignore.stderr)
+								 " v=",vcvfile, " r=",resfile, " threads=", threads,sep = ""),ignore.stderr=TRUE)
 			 
 		 }else
 		 {
  	     system(paste(markpath, " i=",inputfile," o=", outfile,
-								 " v=",vcvfile, " r=",resfile, " batch threads=", threads,sep = ""),invisible=TRUE,ignore.stderr=ignore.stderr)
+								 " v=",vcvfile, " r=",resfile, " batch threads=", threads,sep = ""),ignore.stdout=TRUE,ignore.stderr=TRUE)
 			 if(file.exists("fort.0"))unlink("fort.0")
 		 }
   } else
@@ -195,7 +195,7 @@ delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
     if(RunMark)
       if(invisible)
          system(paste("mark i=",inputfile," o=", outfile,
-            " v=", vcvfile," r=",resfile, "batch threads=", threads,sep = ""),ignore.stderr=ignore.stderr)
+            " v=", vcvfile," r=",resfile, " batch threads=", threads,sep = ""),ignore.stderr=ignore.stderr)
       else
          system(paste("mark i=",inputfile," o=", outfile,
                      " v=", vcvfile," r=",resfile, " threads=", threads,sep = ""),ignore.stderr=ignore.stderr)

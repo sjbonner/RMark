@@ -1,3 +1,11 @@
+RMark 3.4.1 (27 Dec 2026)
+
+CHANGE
+
+* Fix bug in checkForMark which grabbed first one in list of Windows mark executables even if not there. Changed to first non-blank entry.
+
+* added derived parameters for models 104-106
+
 RMark 3.4.0 (20 Dec 2026)
 
 CHANGE
