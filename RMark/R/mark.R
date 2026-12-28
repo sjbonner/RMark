@@ -305,7 +305,7 @@ while(i<=retry & !converge)
    runmodel<-run.mark.model(model,invisible=invisible,adjust=adjust,filename=filename,prefix=prefix,realvcv=realvcv,delete=delete,threads=threads)
    if(is.null(runmodel))
    {
-     if(!invisible)message("\n\n********Following model failed to run :",model$model.name,"**********\n\n")
+     message("\n\n********Following model failed to run :",model$model.name,"**********\n\n")
      return(invisible())
    }
    else

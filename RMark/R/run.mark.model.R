@@ -48,7 +48,6 @@
 #' @param external if TRUE the mark object is saved externally rather than in
 #' the workspace; the filename is kept in its place
 #' @param threads number of cpus to use with mark.exe if positive or number of cpus to remain idle if negative
-#' @param ignore.stderr If set TRUE, messages from mark.exe are suppressed; they are automatically suppressed with Rterm
 #' @return model: MARK model object with the base filename stored in
 #' \code{output} and the extracted \code{results} from the output file appended
 #' onto list; see \code{\link{mark}} for a detailed description of a
@@ -86,7 +85,7 @@
 #' }
 run.mark.model <-
 function(model,invisible=FALSE,adjust=TRUE,filename=NULL,prefix="mark",realvcv=FALSE,
-delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
+delete=FALSE,external=FALSE,threads=-1)
 {
  os=R.Version()$os
 #
@@ -197,7 +196,7 @@ delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
 #
 # Extract relevant parts of output
 #
-  results=extract.mark.output(out,model,adjust,realvcv,vcvfile)
+  results=try(extract.mark.output(out,model,adjust,realvcv,vcvfile))
    
 #  file.rename("markxxx.vcv",vcvfile)
   model$results=results
@@ -209,12 +208,9 @@ delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
   model$input=NULL
   if(inherits(results,"try-error"))
   {
-	  if(!ignore.stderr) 
-	  {
-	     print.mark(model)
-	     message("\nProblem extracting output. Look at MARK output file to see what is wrong.\n")
-	  }
-	  return(NULL)
+     print.mark(model)
+     message("\nProblem extracting output. Look at MARK output file to see what is wrong.\n")
+	   return(NULL)
   }
 #
 #  23-Aug-05; if simplify replace old design matrix with simplified one

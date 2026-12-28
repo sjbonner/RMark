@@ -13,8 +13,7 @@ run.mark.model(
   realvcv = FALSE,
   delete = FALSE,
   external = FALSE,
-  threads = -1,
-  ignore.stderr = FALSE
+  threads = -1
 )
 }
 \arguments{
@@ -41,8 +40,6 @@ extracted}
 the workspace; the filename is kept in its place}
 
 \item{threads}{number of cpus to use with mark.exe if positive or number of cpus to remain idle if negative}
-
-\item{ignore.stderr}{If set TRUE, messages from mark.exe are suppressed; they are automatically suppressed with Rterm}
 }
 \value{
 model: MARK model object with the base filename stored in
