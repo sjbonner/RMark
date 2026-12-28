@@ -94,7 +94,7 @@
 #' example if prefix="SpeciesZ" files are named "SpeciesZnnn.*"
 #' @param default.fixed if TRUE, real parameters for which the design data have
 #' been deleted are fixed to default values
-#' @param silent if TRUE, errors that are encountered are suppressed
+#' @param silent this argument is deprecated but kept and its value is assigned to invisible
 #' @param retry number of reanalyses to perform with new starting values when
 #' one or more parameters are singular
 #' @param options character string of options for Proc Estimate statement in
@@ -215,10 +215,18 @@
 mark <-
 function(data,ddl=NULL,begin.time=1,model.name=NULL,model="CJS",title="",model.parameters=list(),initial=NULL,
 design.parameters=list(), right=TRUE, groups = NULL, age.var = NULL, initial.ages = 0, age.unit = 1, time.intervals = NULL,nocc=NULL,output=TRUE,
-invisible=TRUE,adjust=TRUE,mixtures=1,se=FALSE,filename=NULL,prefix="mark",default.fixed=TRUE,silent=FALSE,retry=0,options=NULL,brief=FALSE,
+invisible=NULL,adjust=TRUE,mixtures=1,se=FALSE,filename=NULL,prefix="mark",default.fixed=TRUE,silent=NULL,retry=0,options=NULL,brief=FALSE,
 realvcv=FALSE,delete=FALSE,external=FALSE,profile.int=FALSE,chat=NULL,reverse=FALSE,run=TRUE,input.links=NULL,parm.specific=FALSE,mlogit0=TRUE,threads=-1,hessian=FALSE,accumulate=TRUE,
 allgroups=FALSE,strata.labels=NULL,counts=NULL,icvalues=NULL,wrap=TRUE,events=NULL,nodes=101,useddl=FALSE,check.model=FALSE)
 {
+  # silent is deprecated and is passed to invisible if invisible is NULL; if no setting for invisible 
+  # it is set to TRUE
+  if(is.null(invisible))
+    if(!is.null(silent)) 
+      invisible=silent
+    else
+      invisible=TRUE
+    
 # in 3.0.0 8/2022 - reverse no longer allowed because it requires deleting design data
   if(reverse) stop("reverse can no longer be set to TRUE. It required deleting design data which is no longer allowed.")
 #
@@ -294,13 +302,10 @@ while(i<=retry & !converge)
 #
 # Run model
 #
-   if(silent)
-	   runmodel<-suppressMessages(run.mark.model(model,invisible=invisible,adjust=adjust,filename=filename,prefix=prefix,realvcv=realvcv,delete=delete,threads=threads,ignore.stderr=silent))
-   else
-       runmodel<-run.mark.model(model,invisible=invisible,adjust=adjust,filename=filename,prefix=prefix,realvcv=realvcv,delete=delete,threads=threads,ignore.stderr=silent)
+   runmodel<-run.mark.model(model,invisible=invisible,adjust=adjust,filename=filename,prefix=prefix,realvcv=realvcv,delete=delete,threads=threads)
    if(is.null(runmodel))
    {
-     if(!silent)message("\n\n********Following model failed to run :",model$model.name,"**********\n\n")
+     if(!invisible)message("\n\n********Following model failed to run :",model$model.name,"**********\n\n")
      return(invisible())
    }
    else
@@ -311,11 +316,11 @@ while(i<=retry & !converge)
 #
       if(retry>0 && !is.null(runmodel$results$singular))
       {
-		 if(!silent)message("\nRe-running analysis with new starting values\n")
+		     if(!invisible)message("\nRe-running analysis with new starting values\n")
          i=i+1
          converge=FALSE
          initial=runmodel$results$beta$estimate
-		 names(initial)=rownames(runmodel$results$beta)
+		     names(initial)=rownames(runmodel$results$beta)
          initial[runmodel$results$singular]=0
          next
       }

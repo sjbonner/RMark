@@ -1,8 +1,15 @@
+RMark 3.4.2 (31 Dec 2026)
+
+CHANGE
+
+* silent argument in mark no longer functions as a separate parameter from invisible except to be passed to invisible which now works for both arguments. The default for both is now NULL. If silent is assigned invisible=silent if invisible is NULL; if no setting for invisible 
+
+
 RMark 3.4.1 (27 Dec 2026)
 
 CHANGE
 
-* Fix bug in checkForMark which grabbed first one in list of Windows mark executables even if not there. Changed to first non-blank entry.
+* Fixed bug in checkForMark which grabbed first one in list of Windows mark executables even if not there. Changed to first non-blank entry.
 
 * added derived parameters for models 104-106
 

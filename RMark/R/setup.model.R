@@ -49,7 +49,8 @@ function(model,nocc,mixtures=1)
 	fdir=system.file(package="RMark")	
 	fdir=file.path(fdir,"models.txt")	
 	model_definitions=read.delim(fdir,header=TRUE,
-	     colClasses=c("numeric","character","character",rep("logical",4),rep("numeric",3),rep("logical",5),"character"))
+	     colClasses=c("numeric","character","character",rep("logical",3),rep("numeric",3),rep("logical",5),"character"))
+	model_definitions$derived=ifelse(model_definitions$nDerived == "0", FALSE,TRUE)
 	model_def=model_definitions[model_definitions$model==model,]	
     if(nrow(model_def)==0)
     {

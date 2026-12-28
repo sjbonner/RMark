@@ -20,7 +20,7 @@ run.mark.model(
 \arguments{
 \item{model}{MARK model created by \code{\link{make.mark.model}}}
 
-\item{invisible}{if TRUE, exectution of MARK.EXE is hidden from view}
+\item{invisible}{if TRUE execution of MARK.EXE is hidden from view}
 
 \item{adjust}{if TRUE, adjusts number of parameters (npar) to number of
 columns in design matrix, modifies AIC and records both}

@@ -22,14 +22,14 @@ mark(
   time.intervals = NULL,
   nocc = NULL,
   output = TRUE,
-  invisible = TRUE,
+  invisible = NULL,
   adjust = TRUE,
   mixtures = 1,
   se = FALSE,
   filename = NULL,
   prefix = "mark",
   default.fixed = TRUE,
-  silent = FALSE,
+  silent = NULL,
   retry = 0,
   options = NULL,
   brief = FALSE,
@@ -119,7 +119,7 @@ example if prefix="SpeciesZ" files are named "SpeciesZnnn.*"}
 \item{default.fixed}{if TRUE, real parameters for which the design data have
 been deleted are fixed to default values}
 
-\item{silent}{if TRUE, errors that are encountered are suppressed}
+\item{silent}{this argument is deprecated but kept and its value is assigned to invisible}
 
 \item{retry}{number of reanalyses to perform with new starting values when
 one or more parameters are singular}

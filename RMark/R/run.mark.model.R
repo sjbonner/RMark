@@ -34,7 +34,7 @@
 #' re-running the models.
 #' 
 #' @param model MARK model created by \code{\link{make.mark.model}}
-#' @param invisible if TRUE, exectution of MARK.EXE is hidden from view
+#' @param invisible if TRUE execution of MARK.EXE is hidden from view
 #' @param adjust if TRUE, adjusts number of parameters (npar) to number of
 #' columns in design matrix, modifies AIC and records both
 #' @param filename base filename for files created by MARK.EXE. Files are named
@@ -88,32 +88,7 @@ run.mark.model <-
 function(model,invisible=FALSE,adjust=TRUE,filename=NULL,prefix="mark",realvcv=FALSE,
 delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
 {
-# -----------------------------------------------------------------------------------------------------------------------
-#
-#  run.mark.model     Uses input file from model as input to MARK.  It runs MARK,
-#                     gets output and extracts relevant values into results.  Both
-#                     output and results list are saved in the original model.
-#
-#  Arguments:
-#
-#  model      - MARK model created by make.mark.model
-#  invisible  - if TRUE, MARK window is hidden from view; run of vcread.exe after mark.exe is always hidden
-#  adjust     - if TRUE, adjusts npar to # of cols in design matrix, modifies AIC and records both
-#  filename   - base filename for output files; Only specified to load in a previously run model
-#  prefix     - base filename prefix for files created by MARK.EXE; the files are named prefixnnn.*
-#  realvcv    - if TRUE the vcv matrix of the real parameters is extracted and stored in the model results
-#  delete     - if TRUE the output files are deleted after the results are extracted
-#  external   - if TRUE the mark object is saved externally rather than in the workspace; the filename is kept in its place
-#
-#  Value:
-#
-#   model    - MARK model with output (file from MARK) and extracted results from output file
-#              appended onto list
-# 
-#  Functions used: extract.mark.output
-#
-# -----------------------------------------------------------------------------------------------------------------------
-  os=R.Version()$os
+ os=R.Version()$os
 #
 # Check to make sure model has not already been run
 #
@@ -135,8 +110,8 @@ delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
 	  basefile=filename
 	  outfile = paste(basefile, ".out", sep = "")
 #
-#     If outfile already exists, ask user if mark object should be created with
-#     existing file
+#   If outfile already exists, ask user if mark object should be created with
+#   existing file
 #
 	  RunMark=TRUE
 	  if(file.exists(outfile))
@@ -163,58 +138,66 @@ delete=FALSE,external=FALSE,threads=-1,ignore.stderr=FALSE)
 # Write input file to temp file 
 #
   writeLines(model$input,inputfile)
+# setup string for run
+  if(invisible)
+  {
+    runstring=paste(" batch threads= ",threads," ",sep="")
+    intern=TRUE
+  } else
+  {
+    intern=FALSE
+    runstring=paste(" threads= ",threads," ",sep="")
+  }
 # Windows operating system
   if(os=="mingw32")
   {
-   markpath=getOption("RMark.markpath")
-	 if(is.null(markpath))
-	 {
-		 cat("mark.exe, mark32.exe or mark64.exe cannot be found. Add to system path or specify MarkPath object (e.g., MarkPath='C:/Programme/Mark'")
-		 return(NULL)
-	 }
-	 if(RunMark)
-		 if(.Platform$GUI[1]=="RTerm")
-		 {
-			 if(invisible)
-				 system(paste(markpath, " i=",inputfile," o=", outfile,
-								 " v=",vcvfile, " r=",resfile, " batch threads=", threads,sep = ""),ignore.stdout=TRUE,ignore.stderr=TRUE)
-			 else
-				 system(paste(markpath, " i=",inputfile," o=", outfile,
-								 " v=",vcvfile, " r=",resfile, " threads=", threads,sep = ""),ignore.stderr=TRUE)
-			 
-		 }else
-		 {
- 	     system(paste(markpath, " i=",inputfile," o=", outfile,
-								 " v=",vcvfile, " r=",resfile, " batch threads=", threads,sep = ""),ignore.stdout=TRUE,ignore.stderr=TRUE)
-			 if(file.exists("fort.0"))unlink("fort.0")
-		 }
-  } else
+     markpath=getOption("RMark.markpath")
+	   if(is.null(markpath))
+	   {
+		  cat("mark.exe, mark32.exe or mark64.exe cannot be found. Add to system path or specify MarkPath object (e.g., MarkPath='C:/Programme/Mark'")
+		   return(NULL)
+	   }
+	   if(RunMark)
+        status=system(paste(markpath, " i=",inputfile," o=", outfile,
+ 	                  " v=",vcvfile, " r=",resfile, runstring,sep = ""),intern=intern)
+   } else
 # Non Windows operating systems
-  {
+   {
     if(!exists("MarkPath"))MarkPath=""
     if(RunMark)
-      if(invisible)
-         system(paste("mark i=",inputfile," o=", outfile,
-            " v=", vcvfile," r=",resfile, " batch threads=", threads,sep = ""),ignore.stderr=ignore.stderr)
-      else
-         system(paste("mark i=",inputfile," o=", outfile,
-                     " v=", vcvfile," r=",resfile, " threads=", threads,sep = ""),ignore.stderr=ignore.stderr)
-    
-  }
+         status=system(paste("mark i=",inputfile," o=", outfile,
+            " v=", vcvfile," r=",resfile, runstring,sep = ""),intern=intern)
+   }
+ if(file.exists("fort.0"))unlink("fort.0")
 #
 # Read in the output file
 #
   if(file.exists(outfile))
      out=readLines(outfile)
   else
-	 stop("\nOutput file does not exist. Unable to find or run mark.exe\n")
+	   stop("\nOutput file does not exist. Was unable to run MARK\n")
+#
+# Check if MARK run was successful
+#
+  if(intern)
+  {
+    if(any(grepl("STOP ERROR",status,ignore.case=FALSE,fixed=TRUE)))
+    {
+      cat("\n***Error encountered in MARK. Run not successful. Output shown below.***\n")
+      errline=grepl("ERROR",out,ignore.case=FALSE,fixed=TRUE)
+      stop(paste(out[errline],sep="\n"))
+    }
+  } else
+  {
+    if(any(grepl("ERROR",out,ignore.case=FALSE,fixed=TRUE)))
+    {
+      stop("\n***Error encountered in MARK. Run not successful.***\n")
+    }
+  }
 #
 # Extract relevant parts of output
 #
-  if(ignore.stderr)
-	  results=suppressMessages(try(extract.mark.output(out,model,adjust,realvcv,vcvfile)))
-   else
-	  results=try(extract.mark.output(out,model,adjust,realvcv,vcvfile))
+  results=extract.mark.output(out,model,adjust,realvcv,vcvfile)
    
 #  file.rename("markxxx.vcv",vcvfile)
   model$results=results
