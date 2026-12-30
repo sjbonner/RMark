@@ -236,6 +236,7 @@ robust.occasions<-function(times)
 #  Setup model
 #
    model.list=setup.model(model,nocc,mixtures)
+   model=model.list$model
 #
 #  data checks - make sure ch is a character string; freq is numeric and no all 0 ch except
 #  for some mark-resight models

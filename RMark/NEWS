@@ -1,4 +1,14 @@
-RMark 3.4.2 (31 Dec 2026)
+RMark 3.4.3 (29 Dec 2026)
+
+CHANGE
+
+* parameters.txt now contains MarkNumber and in number order.
+
+* models can be specified by MarkNumber (model=1), model (model="CJS") or etype (model="Live") value. etype is used for input files
+
+* run.mark.model changed to cope with Rterm type R which ignored intern and still showed STOP on screen, so ignore.stderr set to FALSE.
+
+RMark 3.4.2 (27 Dec 2026)
 
 CHANGE
 

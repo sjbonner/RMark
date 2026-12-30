@@ -1,688 +1,688 @@
-model	parname	begin	num	default	type	pim.type	link	formula	share	pair	mix	rows	secondary	bystratum	tostrata	sub.stratum	leave.unused	socc	subset	events			
-CJS	Phi	0	-1	1	Triang	all	logit	~1															
-CJS	p	1	-1	0	Triang	all	logit	~1															
-Recovery	S	0	0	1	Triang	all	logit	~1															
-Recovery	r	0	0	0	Triang	all	logit	~1															
-Brownie	S	0	-1	1	Triang	all	logit	~1															
-Brownie	f	0	0	0	Triang	all	logit	~1															
-Burnham	S	0	0	1	Triang	all	logit	~1															
-Burnham	p	1	-1	0	Triang	all	logit	~1															
-Burnham	r	0	0	0	Triang	all	logit	~1															
-Burnham	F	0	-1	1	Triang	all	logit	~1															
-MSLiveDead	S	0	0	1	Triang	all	logit	~1						TRUE									
-MSLiveDead	p	1	-1	0	Triang	all	logit	~1						TRUE									
-MSLiveDead	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE								
-MSLiveDead	r	0	0	0	Triang	all	logit	~1						TRUE									
-Barker	S	0	0	1	Triang	all	logit	~1															
-Barker	p	1	-1	0	Triang	all	logit	~1															
-Barker	r	0	0	0	Triang	all	logit	~1															
-Barker	R	0	0	0	Triang	all	logit	~1	FALSE	RPrime															
-Barker	RPrime	0	0	0	Triang	all	logit			R															
-Barker	F	0	-1	1	Triang	all	logit	~1	FALSE	FPrime													
-Barker	FPrime	0	-2	0	Triang	all	logit			F													
-POPAN	Phi	0	-1	1	Square	all	logit	~1															
-POPAN	p	0	0	0	Square	all	logit	~1															
-POPAN	pent	1	-1	0	Square	all	mlogit	~1															
-POPAN	N	0	1		Square	all	log	~1									TRUE						
-Jolly	Phi	0	-1	1	Square	all	logit	~1															
-Jolly	p	0	0	0	Square	all	logit	~1															
-Jolly	Lambda	0	-1	1	Square	all	log	~1															
-Jolly	N	0	1		Square	all	log	~1															
-Pradel	Gamma	0	-1	1	Square	all	logit	~1															
-Pradel	p	0	-1	0	Square	all	logit	~1															
-Pradrec	Phi	0	-1	1	Square	all	logit	~1															
-Pradrec	p	0	0	0	Square	all	logit	~1															
-Pradrec	f	0	-1		Square	all	log	~1															
-LinkBarker	Phi	0	-1	1	Square	all	logit	~1															
-LinkBarker	p	0	0	0	Square	all	logit	~1															
-LinkBarker	f	0	-1		Square	all	log	~1															
-Pradsen	Phi	0	-1	1	Square	all	logit	~1															
-Pradsen	p	0	0	0	Square	all	logit	~1															
-Pradsen	Gamma	0	-1	1	Square	all	logit	~1															
-Pradlambda	Phi	0	-1	1	Square	all	logit	~1															
-Pradlambda	p	0	0	0	Square	all	logit	~1															
-Pradlambda	Lambda	0	-1	1	Square	all	log	~1															
-Closed	p	0	0	0	Square	all	logit	~1	FALSE	c													
-Closed	c	1	-1	0	Square	all	logit			p													
-Closed	f0	0	1		Square	all	log	~1															
-FullHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-FullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0											
-FullHet	c	1	-1	0	Square	all	logit			p	TRUE	0											
-FullHet	f0	0	1		Square	all	log	~1			FALSE												
-HetClosed	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-HetClosed	p	0	1	0	Square	all	logit	~1			TRUE	0											
-HetClosed	f0	0	1		Square	all	log	~1			FALSE												
-Huggins	p	0	0	0	Square	all	logit	~1	FALSE	c													
-Huggins	c	1	-1	0	Square	all	logit			p													
-HugHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-HugHet	p	0	1	0	Square	all	logit	~1			TRUE	0											
-HugFullHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-HugFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0											
-HugFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0											
-Known	S	0	0	1	Square	all	logit	~1															
-Nest	S	0	-1	1	Square	all	logit	~1															
-Multistrata	S	0	-1	1	Triang	all	logit	~stratum						TRUE									
-Multistrata	p	1	-1	0	Triang	all	logit	~stratum						TRUE									
-Multistrata	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE								
-Occupancy	p	0	0	0	Square	all	logit	~1															
-Occupancy	Psi	0	1		Square	all	logit	~1															
-OccupHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-OccupHet	p	0	0	0	Square	all	logit	~1			TRUE	0											
-OccupHet	Psi	0	1		Square	all	logit	~1															
-MSOccupancy	Psi1	0	1		Square	all	logit	~1															
-MSOccupancy	Psi2	0	1		Square	all	logit	~1															
-MSOccupancy	p1	0	0	0	Square	all	logit	~1	FALSE	p2													
-MSOccupancy	p2	0	0	0	Square	all	logit			p1													
-MSOccupancy	Delta	0	0	1	Square	all	logit	~1															
-OccupRNPoisson	r	0	1		Square	all	logit	~1															
-OccupRNPoisson	Lambda	0	1		Square	all	log	~1															
-OccupRPoisson	r	0	1		Square	all	logit	~1															
-OccupRPoisson	Lambda	0	1		Square	all	log	~1															
-OccupRNNegBin	r	0	1		Square	all	logit	~1															
-OccupRNNegBin	Lambda	0	1		Square	all	log	~1															
-OccupRNNegBin	VarAdd	0	1		Square	all	log	~1															
-OccupRNegBin	r	0	1		Square	all	logit	~1															
-OccupRNegBin	Lambda	0	1		Square	all	log	~1															
-OccupRNegBin	VarAdd	0	1		Square	all	log	~1															
-RDOccupEG	Psi	0	1		Square	all	logit	~1					FALSE										
-RDOccupEG	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE										
-RDOccupEG	Gamma	0	-1		Square	all	logit			Epsilon			FALSE										
-RDOccupEG	p	0	0	0	Square	all	logit	~1					TRUE										
-RDOccupPE	Psi	0	0		Square	all	logit	~1					FALSE										
-RDOccupPE	Epsilon	0	-1		Square	all	logit	~1					FALSE										
-RDOccupPE	p	0	0	0	Square	all	logit	~1					TRUE										
-RDOccupPG	Psi	0	0		Square	all	logit	~1					FALSE										
-RDOccupPG	Gamma	0	-1		Square	all	logit	~1					FALSE										
-RDOccupPG	p	0	0	0	Square	all	logit	~1					TRUE										
-RDOccupHetPG	Psi	0	0		Square	all	logit	~1					FALSE										
-RDOccupHetPG	Gamma	0	-1		Square	all	logit	~1					FALSE										
-RDOccupHetPG	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDOccupHetPG	p	0	0	0	Square	all	logit	~1			TRUE	0	TRUE										
-RDOccupHetEG	Psi	0	1		Square	all	logit	~1					FALSE										
-RDOccupHetEG	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE										
-RDOccupHetEG	Gamma	0	-1		Square	all	logit			Epsilon			FALSE										
-RDOccupHetEG	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDOccupHetEG	p	0	0	0	Square	all	logit	~1			TRUE	0	TRUE										
-RDOccupHetPE	Psi	0	0		Square	all	logit	~1					FALSE										
-RDOccupHetPE	Epsilon	0	-1		Square	all	logit	~1					FALSE										
-RDOccupHetPE	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDOccupHetPE	p	0	0	0	Square	all	logit	~1			TRUE	0	TRUE										
-Robust	S	0	-1	1	Triang	all	logit	~1					FALSE										
-Robust	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE										
-Robust	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE										
-Robust	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-Robust	c	1	-1	0	Square	all	logit			p			TRUE										
-Robust	f0	0			Square	all	log	~session					TRUE										
-RDHet	S	0	-1	1	Triang	all	logit	~1					FALSE										
-RDHet	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE										
-RDHet	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE										
-RDHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-RDHet	f0	0			Square	all	log	~session			FALSE		TRUE										
-RDHFHet	S	0	-1	1	Triang	all	logit	~1					FALSE										
-RDHFHet	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE										
-RDHFHet	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE										
-RDHFHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDHFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDHFHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDFullHet	S	0	-1	1	Triang	all	logit	~1					FALSE										
-RDFullHet	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE										
-RDFullHet	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE										
-RDFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDFullHet	f0	0			Square	all	log	~session			FALSE		TRUE										
-RDHuggins	S	0	-1	1	Triang	all	logit	~1					FALSE										
-RDHuggins	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE										
-RDHuggins	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE										
-RDHuggins	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDHuggins	c	1	-1	0	Square	all	logit			p			TRUE										
-RDHHet	S	0	-1	1	Triang	all	logit	~1					FALSE										
-RDHHet	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE										
-RDHHet	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE										
-RDHHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDHHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-ORDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-ORDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-ORDMS	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE									
-ORDMS	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE									
-ORDMS	p	0	0	0	Square	all	logit	~1					TRUE	TRUE									
-CRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-CRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-CRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE	TRUE									
-CRDMS	c	1	-1	0	Square	all	logit			p			TRUE	TRUE									
-CRDMS	f0	0			Square	all	log	~session					TRUE	TRUE									
-LogitNormalMR	p	0	0	0	Square	all	logit	~1					TRUE										
-LogitNormalMR	sigma	0		0	Square	all	log	~session					TRUE										
-LogitNormalMR	N	0			Square	all	log	~session					TRUE										
-PoissonMR	alpha	0	0	0	Square	all	log	~1															
-PoissonMR	sigma	0	0	0	Square	all	log	~1															
-PoissonMR	U	0	0	0	Square	all	log	~1															
-PoissonMR	Phi	0	-1	1	Triang	all	logit	~1															
-PoissonMR	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime													
-PoissonMR	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime													
-IELogitNormalMR	p	0	0	0	Square	all	logit	~1					TRUE										
-IELogitNormalMR	sigma	0		0	Square	all	log	~session					TRUE										
-IELogitNormalMR	Nbar	0			Square	all	log	~session					TRUE										
-IELogitNormalMR	alpha	0	-1	0	Square	all	identity	~1					TRUE										
-IELogitNormalMR	Nstar	0			Square	all	log	~session					TRUE										
-RDMSOpenMisClass	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-RDMSOpenMisClass	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum					FALSE	TRUE	TRUE								
-RDMSOpenMisClass	pi	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-RDMSOpenMisClass	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-RDMSOpenMisClass	p	0	0	0	Square	all	logit	~1					TRUE	TRUE									
-RDMSOpenMisClass	Delta	0	0	0	Square	all	logit	~1					TRUE	TRUE									
-RDMSOpenMisClass	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE									
-RDMSOpenMisClass	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE									
-RDMSMisClass	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-RDMSMisClass	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum					FALSE	TRUE	TRUE								
-RDMSMisClass	pi	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-RDMSMisClass	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-RDMSMisClass	p	0	0	0	Square	all	logit	~1					TRUE	TRUE									
-RDMSMisClass	Delta	0	0	0	Square	all	logit	~1					TRUE	TRUE									
-CJSRandom	sigmaphi	0	1		Square	all	log	~1															
-CJSRandom	Phi	0	-1	1	Triang	all	logit	~1															
-CJSRandom	sigmap	0	1		Square	all	log	~1															
-CJSRandom	p	1	-1	0	Triang	all	logit	~1															
-PradelRecMix	Phi	0	-1	1	Square	all	logit	~1															
-PradelRecMix	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-PradelRecMix	p	0	0	0	Square	all	logit	~mixture			TRUE	0											
-PradelRecMix	f	0	-1		Square	all	log	~1															
-LinkBarkMix	Phi	0	-1	1	Square	all	logit	~1															
-LinkBarkMix	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-LinkBarkMix	p	0	0	0	Square	all	logit	~mixture			TRUE	0											
-LinkBarkMix	f	0	-1		Square	all	log	~1															
-PradSenMix	Phi	0	-1	1	Square	all	logit	~1															
-PradSenMix	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-PradSenMix	p	0	0	0	Square	all	logit	~mixture			TRUE	0											
-PradSenMix	Gamma	0	-1	1	Square	all	logit	~1															
-PradLambdaMix	Phi	0	-1	1	Square	all	logit	~1															
-PradLambdaMix	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-PradLambdaMix	p	0	0	0	Square	all	logit	~mixture			TRUE	0											
-PradLambdaMix	Lambda	0	-1	1	Square	all	log	~1															
-LinkBarkRan	sigmaphi	0	1	0	Square	all	log	~1															
-LinkBarkRan	Phi	0	-1	1	Square	all	logit	~1															
-LinkBarkRan	sigmap	0	1	0	Square	all	log	~1															
-LinkBarkRan	p	0	0	0	Square	all	logit	~1															
-LinkBarkRan	sigmaf	0	1	0	Square	all	log	~1															
-LinkBarkRan	f	0	-1		Square	all	log	~1															
-HCRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-HCRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-HCRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE	TRUE									
-HCRDMS	c	1	-1	0	Square	all	logit			p			TRUE	TRUE									
-HetRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-HetRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-HetRDMS	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE									
-HetRDMS	p	0		0	Square	all	logit	~1			TRUE	0	TRUE	TRUE									
-HetRDMS	f0	0			Square	all	log	~-1+stratum:session			FALSE		TRUE	TRUE									
-FHetRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-FHetRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-FHetRDMS	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE									
-FHetRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE	TRUE									
-FHetRDMS	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE	TRUE									
-FHetRDMS	f0	0			Square	all	log	~-1+stratum:session			FALSE		TRUE	TRUE									
-HHetRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-HHetRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-HHetRDMS	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE									
-HHetRDMS	p	0		0	Square	all	logit	~1			TRUE	0	TRUE	TRUE									
-HFHetRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-HFHetRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-HFHetRDMS	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE									
-HFHetRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE	TRUE									
-HFHetRDMS	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE	TRUE									
-CRDMSOHug	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-CRDMSOHug	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-CRDMSOHug	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-CRDMSOHug	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE	TRUE									
-CRDMSOHug	c	1	-1	0	Square	all	logit			p			TRUE	TRUE									
-CRDMSOHet	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-CRDMSOHet	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-CRDMSOHet	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-CRDMSOHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE									
-CRDMSOHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE	TRUE									
-CRDMSOFHet	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-CRDMSOFHet	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-CRDMSOFHet	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-CRDMSOFHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE									
-CRDMSOFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE	TRUE									
-CRDMSOFHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE	TRUE									
-ORDPdMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-ORDPdMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-ORDPdMS	Gamma	0	-1	1	Square	all	logit	~1					FALSE	TRUE	TRUE	-1							
-ORDPdMS	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE									
-ORDPdMS	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE									
-ORDPdMS	p	0	0	0	Square	all	logit	~1					TRUE	TRUE									
-ORDMSState	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-ORDMSState	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE								
-ORDMSState	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-ORDMSState	pent	1	-1	0	Square	all	mlogit	~1					TRUE	TRUE									
-ORDMSState	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE									
-ORDMSState	p	0	0	0	Square	all	logit	~1					TRUE	TRUE									
-2SpecOccup	PsiAB	0	1		Square	all	logit	~1															
-2SpecOccup	PsiA	0	1		Square	all	logit	~1	FALSE	PsiB													
-2SpecOccup	PsiB	0	1		Square	all	logit			PsiA													
-2SpecOccup	pA	0	0	0	Square	all	logit	~1	FALSE	pB													
-2SpecOccup	pB	0	0	0	Square	all	logit			pA													
-2SpecOccup	rAB	0	0	0	Square	all	logit	~1															
-2SpecOccup	rAb	0	0	0	Square	all	logit	~1	FALSE	raB													
-2SpecOccup	raB	0	0	0	Square	all	logit			rAb													
-2SpecConOccup	PsiA	0	1		Square	all	logit	~1															
-2SpecConOccup	PsiBA	0	1		Square	all	logit	~1	FALSE	PsiBa													
-2SpecConOccup	PsiBa	0	1		Square	all	logit			PsiBA													
-2SpecConOccup	pA	0	0	0	Square	all	logit	~1	FALSE	pB													
-2SpecConOccup	pB	0	0	0	Square	all	logit			pA													
-2SpecConOccup	rA	0	0	0	Square	all	logit	~1															
-2SpecConOccup	rBA	0	0	0	Square	all	logit	~1	FALSE	rBa													
-2SpecConOccup	rBa	0	0	0	Square	all	logit			rBA													
-MultScalOcc	Psi	0	1		Square	all	logit	~1					FALSE										
-MultScalOcc	Theta	0	0		Square	all	logit	~1					FALSE										
-MultScalOcc	p	0	0	0	Square	all	logit	~1					TRUE					FALSE					
-RDPdGClosed	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGClosed	Gamma	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGClosed	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDPdGClosed	c	1	-1	0	Square	all	logit			p			TRUE										
-RDPdGClosed	f0	0			Square	all	log	~session					TRUE										
-RDPdGHuggins	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGHuggins	Gamma	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGHuggins	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDPdGHuggins	c	1	-1	0	Square	all	logit			p			TRUE										
-RDPdGHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGHet	Gamma	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdGHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-RDPdGHet	f0	0			Square	all	log	~session					TRUE										
-RDPdGFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGFullHet	Gamma	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdGFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDPdGFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDPdGFullHet	f0	0			Square	all	log	~session			FALSE		TRUE										
-RDPdGHugFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGHugFullHet	Gamma	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGHugFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdGHugFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDPdGHugFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDPdLClosed	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdLClosed	Lambda	0	-1	1	Square	all	log	~1					FALSE										
-RDPdLClosed	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDPdLClosed	c	1	-1	0	Square	all	logit			p			TRUE										
-RDPdLClosed	f0	0			Square	all	log	~session					TRUE										
-RDPdLHuggins	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdLHuggins	Lambda	0	-1	1	Square	all	log	~1					FALSE										
-RDPdLHuggins	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDPdLHuggins	c	1	-1	0	Square	all	logit			p			TRUE										
-RDPdLHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdLHet	Lambda	0	-1	1	Square	all	log	~1					FALSE										
-RDPdLHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdLHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-RDPdLHet	f0	0			Square	all	log	~session					TRUE										
-RDPdLFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdLFullHet	Lambda	0	-1	1	Square	all	log	~1					FALSE										
-RDPdLFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdLFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDPdLFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDPdLFullHet	f0	0			Square	all	log	~session			FALSE		TRUE										
-RDPdLHugFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdLHugFullHet	Lambda	0	-1	1	Square	all	log	~1					FALSE										
-RDPdLHugFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdLHugFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDPdLHugFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDPdfClosed	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdfClosed	f	0	-1	1	Square	all	log	~1					FALSE										
-RDPdfClosed	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDPdfClosed	c	1	-1	0	Square	all	logit			p			TRUE										
-RDPdfClosed	f0	0			Square	all	log	~session					TRUE										
-RDPdfHuggins	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdfHuggins	f	0	-1	1	Square	all	log	~1					FALSE										
-RDPdfHuggins	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDPdfHuggins	c	1	-1	0	Square	all	logit			p			TRUE										
-RDPdfHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdfHet	f	0	-1	1	Square	all	log	~1					FALSE										
-RDPdfHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdfHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-RDPdfHet	f0	0			Square	all	log	~session					TRUE										
-RDPdfFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdfFullHet	f	0	-1	1	Square	all	log	~1					FALSE										
-RDPdfFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdfFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDPdfFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDPdfFullHet	f0	0			Square	all	log	~session			FALSE		TRUE										
-RDPdfHugFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdfHugFullHet	f	0	-1	1	Square	all	log	~1					FALSE										
-RDPdfHugFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdfHugFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDPdfHugFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDPdGHugHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGHugHet	Gamma	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdGHugHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdGHugHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-RDPdLHugHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdLHugHet	Lambda	0	-1	1	Square	all	log	~1					FALSE										
-RDPdLHugHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdLHugHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-RDPdfHugHet	Phi	0	-1	1	Square	all	logit	~1					FALSE										
-RDPdfHugHet	f	0	-1	1	Square	all	log	~1					FALSE										
-RDPdfHugHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDPdfHugHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-CJSMixture	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-CJSMixture	Phi	0	-1	1	STriang	all	logit	~mixture			TRUE	0											
-CJSMixture	p	1	-1	0	STriang	all	logit	~mixture			TRUE	0											
-RDBarker	S	0	0	1	Triang	all	logit	~1					FALSE										
-RDBarker	r	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarker	R	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarker	RPrime	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarker	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE										
-RDBarker	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE										
-RDBarker	F	0	-1	1	Triang	all	logit	~1					FALSE										
-RDBarker	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDBarker	c	1	-1	0	Square	all	logit			p			TRUE										
-RDBarker	f0	0			Square	all	log	~session					TRUE										
-RDBarkHet	S	0	0	1	Triang	all	logit	~1					FALSE										
-RDBarkHet	r	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHet	R	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHet	RPrime	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHet	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE										
-RDBarkHet	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE										
-RDBarkHet	F	0	-1	1	Triang	all	logit	~1					FALSE										
-RDBarkHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDBarkHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-RDBarkHet	f0	0			Square	all	log	~session					TRUE										
-RDBarkFHet	S	0	0	1	Triang	all	logit	~1					FALSE										
-RDBarkFHet	r	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkFHet	R	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkFHet	RPrime	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkFHet	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE										
-RDBarkFHet	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE										
-RDBarkFHet	F	0	-1	1	Triang	all	logit	~1					FALSE										
-RDBarkFHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDBarkFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDBarkFHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDBarkFHet	f0	0			Square	all	log	~session					TRUE										
-RDBarkHug	S	0	0	1	Triang	all	logit	~1					FALSE										
-RDBarkHug	r	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHug	R	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHug	RPrime	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHug	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE										
-RDBarkHug	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE										
-RDBarkHug	F	0	-1	1	Triang	all	logit	~1					FALSE										
-RDBarkHug	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDBarkHug	c	1	-1	0	Square	all	logit			p			TRUE										
-RDBarkHHet	S	0	0	1	Triang	all	logit	~1					FALSE										
-RDBarkHHet	r	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHHet	R	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHHet	RPrime	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHHet	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE										
-RDBarkHHet	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE										
-RDBarkHHet	F	0	-1	1	Triang	all	logit	~1					FALSE										
-RDBarkHHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDBarkHHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE										
-RDBarkHFHet	S	0	0	1	Triang	all	logit	~1					FALSE										
-RDBarkHFHet	r	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHFHet	R	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHFHet	RPrime	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHFHet	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE										
-RDBarkHFHet	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE										
-RDBarkHFHet	F	0	-1	1	Triang	all	logit	~1					FALSE										
-RDBarkHFHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE										
-RDBarkHFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE										
-RDBarkHFHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE										
-RDMSOccRepro	Phi0	1	0	0	Square	all	logit	~1			FALSE		FALSE	FALSE		0							
-RDMSOccRepro	Psi	1	-1	0	Square	all	logit	~1			FALSE		FALSE	TRUE					0				
-RDMSOccRepro	R	1	-1	0	Square	all	logit	~1			FALSE		FALSE	TRUE	TRUE				02				
-RDMSOccRepro	p	0	0	0	Square	all	logit	~1			FALSE		TRUE	TRUE					1				
-RDMSOccRepro	Delta	1	0	0	Square	all	logit	~1			FALSE		TRUE	TRUE	TRUE				22				
-RDMSOpenMCSeas	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-RDMSOpenMCSeas	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum					FALSE	TRUE	TRUE								
-RDMSOpenMCSeas	pi	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-RDMSOpenMCSeas	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-RDMSOpenMCSeas	p	0	0	0	Square	all	logit	~1					TRUE	TRUE									
-RDMSOpenMCSeas	Delta	0	0	0	Triang	all	logit	~1					TRUE	TRUE									
-RDMSOpenMCSeas	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE									
-RDMSOpenMCSeas	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE									
-RDMSOpenMCSeas	alpha	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE									
-RDMSOpenMCSeas	c	0	-1	1	Triang	all	logit	~1					TRUE	TRUE									
-PMDead	pi	0	1	0	Square	all	logit	~1			TRUE	-1											
-PMDead	S	0	0	1	STriang	all	logit	~mixture			TRUE	0											
-PMDead	r	0	0	0	Triang	all	logit	~1															
-REDead	sigmaS	0	1		Square	all	log	~1															
-REDead	S	0	0	1	Triang	all	logit	~1															
-REDead	sigmar	0	1		Square	all	log	~1															
-REDead	r	0	0	0	Triang	all	logit	~1															
-BurnhamLDRE	sigmaS	0	1		Square	all	log	~1															
-BurnhamLDRE	S	0	0	1	Triang	all	logit	~1															
-BurnhamLDRE	sigmap	0	1		Square	all	log	~1															
-BurnhamLDRE	p	1	-1	0	Triang	all	logit	~1															
-BurnhamLDRE	sigmar	0	1		Square	all	log	~1															
-BurnhamLDRE	r	0	0	0	Triang	all	logit	~1															
-BurnhamLDRE	sigmaF	0	1		Square	all	log	~1															
-BurnhamLDRE	F	0	-1	1	Triang	all	logit	~1															
-HugginsRE	p	0	0	0	Square	all	logit	~1	FALSE	c													
-HugginsRE	c	1	-1	0	Square	all	logit			p													
-HugginsRE	sigmap	0	1		Square	all	log	~1															
-OccRelClos	p	0	0	0	Square	all	logit	~1															
-OccRelClos	Psi	0	1		Square	all	logit	~1															
-OccRelClos	pent	1	-1	0	Square	all	mlogit	~1															
-OccRelClos	d	0	-1	0	Square	all	logit	~1															
-UnIdLogitNormalMR	p	0	0	0	Square	all	logit	~1					TRUE										
-UnIdLogitNormalMR	sigma	0		0	Square	all	log	~session					TRUE										
-UnIdLogitNormalMR	N	0			Square	all	log	~session					TRUE										
-UnIdLogitNormalMR	r	0	0	0	Square	all	logit	~1					TRUE										
-UnIdPoissonMR	alpha	0	0	0	Square	all	log	~1															
-UnIdPoissonMR	sigma	0	0	0	Square	all	log	~1															
-UnIdPoissonMR	U	0	0	0	Square	all	log	~1															
-UnIdPoissonMR	Phi	0	-1	1	Triang	all	logit	~1															
-UnIdPoissonMR	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime													
-UnIdPoissonMR	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime													
-UnIdPoissonMR	r	0	0	0	Square	all	logit	~1															
-UnIdIELogitNormalMR	p	0	0	0	Square	all	logit	~1					TRUE										
-UnIdIELogitNormalMR	sigma	0		0	Square	all	log	~session					TRUE										
-UnIdIELogitNormalMR	Nbar	0			Square	all	log	~session					TRUE										
-UnIdIELogitNormalMR	alpha	0	-1	0	Square	all	identity	~1					TRUE										
-UnIdIELogitNormalMR	Nstar	0			Square	all	log	~session					TRUE										
-UnIdIELogitNormalMR	r	0	0	0	Square	all	logit	~1					TRUE										
-RDHugginsRE	S	0	-1	1	Triang	all	logit	~1					FALSE										
-RDHugginsRE	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE										
-RDHugginsRE	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE										
-RDHugginsRE	sigmap	0			Square	all	log	~1					TRUE										
-RDHugginsRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDHugginsRE	c	1	-1	0	Square	all	logit			p			TRUE										
-RD2SpGEConOcc	PsiA	0	1		Square	all	logit	~1					FALSE										
-RD2SpGEConOcc	PsiBA	0	1		Square	all	logit	~1	FALSE	PsiBa			FALSE										
-RD2SpGEConOcc	PsiBa	0	1		Square	all	logit			PsiBA			FALSE										
-RD2SpGEConOcc	GammaA	0	-1		Square	all	logit			EpsilonA			FALSE										
-RD2SpGEConOcc	GammaB	0	-1		Square	all	logit			EpsilonB			FALSE										
-RD2SpGEConOcc	GammaAB	0	-1		Square	all	logit			EpsilonAB			FALSE										
-RD2SpGEConOcc	GammaBA	0	-1		Square	all	logit			EpsilonBA			FALSE										
-RD2SpGEConOcc	EpsilonA	0	-1		Square	all	logit	~1	FALSE	GammaA			FALSE										
-RD2SpGEConOcc	EpsilonB	0	-1		Square	all	logit	~1	FALSE	GammaB			FALSE										
-RD2SpGEConOcc	EpsilonAB	0	-1		Square	all	logit	~1	FALSE	GammaAB			FALSE										
-RD2SpGEConOcc	EpsilonBA	0	-1		Square	all	logit	~1	FALSE	GammaBA			FALSE										
-RD2SpGEConOcc	pA	0	0	0	Square	all	logit	~1	FALSE	pB			TRUE										
-RD2SpGEConOcc	pB	0	0	0	Square	all	logit			pA			TRUE										
-RD2SpGEConOcc	rA	0	0	0	Square	all	logit	~1					TRUE										
-RD2SpGEConOcc	rBA	0	0	0	Square	all	logit	~1	FALSE	rBa			TRUE										
-RD2SpGEConOcc	rBa	0	0	0	Square	all	logit			rBA			TRUE										
-Densitypc	p	0	0	0	Square	all	logit	~1	FALSE	c													
-Densitypc	c	1	-1	0	Square	all	logit			p													
-Densitypc	ptilde	0	1		Square	all	logit	~1															
-DensityRanpc	sigmap	0	1		Square	all	log	~1															
-DensityRanpc	p	0	0	0	Square	all	logit	~1	FALSE	c													
-DensityRanpc	c	1	-1	0	Square	all	logit			p													
-DensityRanpc	ptilde	0	1		Square	all	logit	~1															
-DensityHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
-DensityHet	p	0	1	0	Square	all	logit	~1			TRUE	0								
-DensityHet	ptilde	0	1		Square	all	logit	~1												
-DensityFHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
-DensityFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0								
-DensityFHet	c	1	-1	0	Square	all	logit			p	TRUE	0								
-DensityFHet	ptilde	0	1		Square	all	logit	~1												
-PoissonMRacross	alpha	0	0	0	Square	all	log	~1															
-PoissonMRacross	sigma	0	0	0	Square	all	log	~1															
-PoissonMRacross	U	0	0	0	Square	all	log	~1															
-PoissonMRacross	Phi	0	-1	1	Triang	all	logit	~1															
-PoissonMRacross	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime													
-PoissonMRacross	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime													
-UnIdPoissonMRacross	alpha	0	0	0	Square	all	log	~1															
-UnIdPoissonMRacross	sigma	0	0	0	Square	all	log	~1															
-UnIdPoissonMRacross	U	0	0	0	Square	all	log	~1															
-UnIdPoissonMRacross	Phi	0	-1	1	Triang	all	logit	~1															
-UnIdPoissonMRacross	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime													
-UnIdPoissonMRacross	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime													
-UnIdPoissonMRacross	r	0	0	0	Square	all	logit	~1															
-ZiUnIdPoissonMRwithin	alpha	0	0	0	Square	all	log	~1															
-ZiUnIdPoissonMRwithin	sigma	0	0	0	Square	all	log	~1															
-ZiUnIdPoissonMRwithin	U	0	0	0	Square	all	log	~1															
-ZiUnIdPoissonMRwithin	Phi	0	-1	1	Triang	all	logit	~1															
-ZiUnIdPoissonMRwithin	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime													
-ZiUnIdPoissonMRwithin	GammaPrime	0	-1	0	Triang	all	logit			GammaDoublePrime													
-ZiUnIdPoissonMRwithin	r	0	0	0	Square	all	logit	~1															
-ZiUnIdPoissonMRwithin	w	0	0	0	Square	all	logit	~1															
-ZiUnIdPoissonMRwithin	g	0	0	0	Square	all	logit	~1															
-ZiUnIdPoissonMRacross	alpha	0	0	0	Square	all	log	~1															
-ZiUnIdPoissonMRacross	sigma	0	0	0	Square	all	log	~1															
-ZiUnIdPoissonMRacross	U	0	0	0	Square	all	log	~1															
-ZiUnIdPoissonMRacross	Phi	0	-1	1	Triang	all	logit	~1															
-ZiUnIdPoissonMRacross	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime													
-ZiUnIdPoissonMRacross	GammaPrime	0	-1	0	Triang	all	logit			GammaDoublePrime													
-ZiUnIdPoissonMRacross	r	0	0	0	Square	all	logit	~1															
-ZiUnIdPoissonMRacross	w	0	0	0	Square	all	logit	~1															
-ZiUnIdPoissonMRacross	g	0	0	0	Square	all	logit	~1															
-HidMarkov	S	0	-1	1	Triang	all	logit	~stratum						TRUE									
-HidMarkov	p	1	-1	0	Triang	all	logit	~stratum						TRUE									
-HidMarkov	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE								
-HidMarkov	pi	0	0		Square	all	mlogit	~1						TRUE		1				TRUE			
-HidMarkov	Delta	1	-1	0	Triang	all	mlogit	~1						TRUE						TRUE			
-OccupancyRE	sigmap	0	1		Square	all	log	~1															
-OccupancyRE	p	0	0	0	Square	all	logit	~1															
-OccupancyRE	Psi	0	1		Square	all	logit	~1															
-RDMultScalOcc	Psi	0	1		Square	all	logit	~1					FALSE	
-RDMultScalOcc	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE										
-RDMultScalOcc	Gamma	0	-1		Square	all	logit			Epsilon			FALSE										
-RDMultScalOcc	Theta	0	0		Square	all	logit	~1					TRUE										
-RDMultScalOcc	p	0	0	0	Square	all	logit	~1					TRUE					FALSE					
-NSpeciesOcc	f	0	1		Square	all	logit	~1			TRUE	0 	
-NSpeciesOcc	p	0	0	0	Square	all	logit	~1			TRUE	0 										
-RDMSOccupancy	Phi0	1	0	0	Square	all	logit	~1			FALSE		FALSE	FALSE						
-RDMSOccupancy	Psi	1	-1	0	Square	all	mlogit	~-1+stratum:tostratum			FALSE		FALSE	TRUE	TRUE					
-RDMSOccupancy	p	0	0	0	Square	all	mlogit	~-1+stratum:tostratum			FALSE		TRUE	TRUE	TRUE				12	
-MSJollySeber	S	0	-1	1	Triang	all	logit	~stratum						TRUE						
-MSJollySeber	p	0	0	0	Triang	all	logit	~stratum						TRUE						
-MSJollySeber	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
-MSJollySeber	pent	1	-1	0	Square	all	mlogit	~1						TRUE						
-MSJollySeber	pi	0	1		Square	all	mlogit	~1						TRUE		1				
-RDMSOpenMCSeas2	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE									
-RDMSOpenMCSeas2	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum					FALSE	TRUE	TRUE								
-RDMSOpenMCSeas2	pi	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-RDMSOpenMCSeas2	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1							
-RDMSOpenMCSeas2	p	0	0	0	Triang	all	logit	~1					TRUE	TRUE									
-RDMSOpenMCSeas2	Delta	0	0	0	Triang	all	logit	~1					TRUE	TRUE									
-RDMSOpenMCSeas2	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE									
-RDMSOpenMCSeas2	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE									
-RDMSOpenMCSeas2	alpha	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE									
-RDMSOpenMCSeas2	c	0	-1	1	Triang	all	logit	~1					TRUE	TRUE									
-HRECRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
-HRECRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
-HRECRDMS	sigmap	0			Square	all	log	~1					TRUE	TRUE						
-HRECRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE	TRUE						
-HRECRDMS	c	1	-1	0	Square	all	logit			p			TRUE	TRUE						
-RDPdfHugRE	Phi	0	-1	1	Square	all	logit	~1					FALSE							
-RDPdfHugRE	f	0	-1	1	Square	all	log	~1					FALSE							
-RDPdfHugRE	sigmap	0			Square	all	log	~1					TRUE							
-RDPdfHugRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
-RDPdfHugRE	c	1	-1	0	Square	all	logit			p			TRUE							
-RDPdLHugRE	Phi	0	-1	1	Square	all	logit	~1					FALSE							
-RDPdLHugRE	Lambda	0	-1	1	Square	all	log	~1					FALSE							
-RDPdLHugRE	sigmap	0			Square	all	log	~1					TRUE							
-RDPdLHugRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
-RDPdLHugRE	c	1	-1	0	Square	all	logit			p			TRUE							
-RDPdGHugRE	Phi	0	-1	1	Square	all	logit	~1					FALSE							
-RDPdGHugRE	Gamma	0	-1	1	Square	all	logit	~1					FALSE							
-RDPdGHugRE	sigmap	0			Square	all	log	~1					TRUE							
-RDPdGHugRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
-RDPdGHugRE	c	1	-1	0	Square	all	logit			p			TRUE							
-KnownRE	sigmaS	0	1		Square	all	log	~1															
-KnownRE	S	0	0	1	Square	all	logit	~1															
-RDOccupREPE	Psi	0	0		Square	all	logit	~1					FALSE										
-RDOccupREPE	Epsilon	0	-1		Square	all	logit	~1					FALSE										
-RDOccupREPE	sigmap	0			Square	all	log	~1					TRUE														
-RDOccupREPE	p	0	0	0	Square	all	logit	~1					TRUE										
-RDOccupREPG	Psi	0	0		Square	all	logit	~1					FALSE										
-RDOccupREPG	Gamma	0	-1		Square	all	logit	~1					FALSE										
-RDOccupREPG	sigmap	0			Square	all	log	~1					TRUE														
-RDOccupREPG	p	0	0	0	Square	all	logit	~1					TRUE										
-RDBarkHRE	S	0	0	1	Triang	all	logit	~1					FALSE										
-RDBarkHRE	r	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHRE	R	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHRE	RPrime	0	0	0	Triang	all	logit	~1					FALSE										
-RDBarkHRE	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE										
-RDBarkHRE	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE										
-RDBarkHRE	F	0	-1	1	Triang	all	logit	~1					FALSE										
-RDBarkHRE	sigmap	0			Square	all	log	~1					TRUE							
-RDBarkHRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE										
-RDBarkHRE	c	1	-1	0	Square	all	logit			p			TRUE										
-RDOccupREEG	Psi	0	1		Square	all	logit	~1					FALSE										
-RDOccupREEG	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE										
-RDOccupREEG	Gamma	0	-1		Square	all	logit			Epsilon			FALSE										
-RDOccupREEG	sigmap	0			Square	all	log	~1					TRUE														
-RDOccupREEG	p	0	0	0	Square	all	logit	~1					TRUE										
-Multistate2RE	sigmaS	0	1		Square	all	log	~stratum						TRUE									
-Multistate2RE	S	0	-1	1	Triang	all	logit	~stratum						TRUE									
-Multistate2RE	sigmap	0	1		Square	all	log	~stratum						TRUE						
-Multistate2RE	p	1	-1	0	Triang	all	logit	~stratum						TRUE									
-Multistate2RE	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE								
-Multistate3RE	sigmaS	0	1		Square	all	log	~stratum						TRUE									
-Multistate3RE	S	0	-1	1	Triang	all	logit	~stratum						TRUE									
-Multistate3RE	sigmap	0	1		Square	all	log	~stratum						TRUE						
-Multistate3RE	p	1	-1	0	Triang	all	logit	~stratum						TRUE									
-Multistate3RE	sigmaPsi	0	1		Square	all	log	~-1+stratum:tostratum						TRUE	TRUE					
-Multistate3RE	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE								
-HMMMSJollySeber	S	0	-1	1	Triang	all	logit	~stratum						TRUE						
-HMMMSJollySeber	p	0	0	0	Triang	all	logit	~stratum						TRUE						
-HMMMSJollySeber	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
-HMMMSJollySeber	pent	1	-1	0	Square	all	mlogit	~1						TRUE						
-HMMMSJollySeber	pi	0	1		Square	all	mlogit	~1						TRUE		1				
-HMMMSJollySeber	Delta	1	0	0	Triang	all	mlogit	~1						TRUE						TRUE
-OccupancyFP	p10	0	0	0	Square	all	logit	~1															
-OccupancyFP	p11	0	0	0	Square	all	logit	~1															
-OccupancyFP	b	0	0	0	Square	all	logit	~1															
-OccupancyFP	Psi	0	1		Square	all	logit	~1															
-RDOccupFPEG	Psi	0	1		Square	all	logit	~1					FALSE										
-RDOccupFPEG	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE										
-RDOccupFPEG	Gamma	0	-1		Square	all	logit			Epsilon			FALSE										
-RDOccupFPEG	p10	0	0	0	Square	all	logit	~1					TRUE										
-RDOccupFPEG	p11	0	0	0	Square	all	logit	~1					TRUE										
-RDOccupFPEG	b	0	0	0	Square	all	logit	~1					TRUE										
-MSBarker	S	0	0	1	Triang	all	logit	~stratum						TRUE						
-MSBarker	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
-MSBarker	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
-MSBarker	R	0	0	0	Triang	all	logit	~stratum	FALSE	RPrime				TRUE						
-MSBarker	RPrime	0	0	0	Triang	all	logit	~stratum		R				TRUE						
-MSBarker	r	0	0	0	Triang	all	logit	~stratum						TRUE						
-MSBarker	Delta	1	-1	1	Triang	all	logit	~stratum						TRUE						
-MSBarker	rho	0	0	1	Triang	all	logit	~stratum	FALSE	rhoPrime				TRUE						
-MSBarker	rhoPrime	0	0	1	Triang	all	logit	~stratum		rho				TRUE						
-MSBarker	b	0	0	1	Triang	all	logit	~stratum						TRUE						
-MSBarker	pi	0	0	1	Square	all	mlogit	~1						TRUE		1				
-MSUncBarker	S	0	0	1	Triang	all	logit	~stratum						TRUE						
-MSUncBarker	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
-MSUncBarker	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
-MSUncBarker	R	0	0	0	Triang	all	logit	~stratum	FALSE	RPrime				TRUE						
-MSUncBarker	RPrime	0	0	0	Triang	all	logit			R				TRUE						
-MSUncBarker	r	0	0	0	Triang	all	logit	~stratum						TRUE						
-MSUncBarker	Delta	1	-1	1	Triang	all	mlogit	~stratum						TRUE						TRUE
-MSUncBarker	rho	0	0	1	Triang	all	mlogit	~stratum	FALSE	rhoPrime				TRUE						TRUE
-MSUncBarker	rhoPrime	0	0	1	Triang	all	mlogit			rho				TRUE						TRUE
-MSUncBarker	b	0	0	1	Triang	all	mlogit	~stratum						TRUE						TRUE
-MSUncBarker	pi	0	0	1	Square	all	mlogit	~1						TRUE						TRUE
-MSUnc2Barker	S	0	0	1	Triang	all	logit	~stratum						TRUE						
-MSUnc2Barker	Psi	0	0	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
-MSUnc2Barker	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
-MSUnc2Barker	R	0	0	0	Triang	all	logit	~stratum	FALSE	RPrime				TRUE						
-MSUnc2Barker	RPrime	0	0	0	Triang	all	logit			R				TRUE						
-MSUnc2Barker	r	0	0	0	Triang	all	logit	~stratum						TRUE						
-MSUnc2Barker	Delta	1	-1	1	Triang	all	mlogit	~stratum						TRUE						TRUE
-MSUnc2Barker	rho	0	0	1	Triang	all	mlogit	~stratum	FALSE	rhoPrime				TRUE						TRUE
-MSUnc2Barker	rhoPrime	0	0	1	Triang	all	mlogit			rho				TRUE						TRUE
-MSUnc2Barker	b	0	0	1	Triang	all	mlogit	~stratum						TRUE						TRUE
-MSUnc2Barker	pi	0	0	1	Square	all	mlogit	~1						TRUE						TRUE
+MarkNumber	model	parname	begin	num	default	type	pim.type	link	formula	share	pair	mix	rows	secondary	bystratum	tostrata	sub.stratum	leave.unused	socc	subset	events
+1	CJS	Phi	0	-1	1	Triang	all	logit	~1												
+1	CJS	p	1	-1	0	Triang	all	logit	~1												
+2	Recovery	S	0	0	1	Triang	all	logit	~1												
+2	Recovery	r	0	0	0	Triang	all	logit	~1												
+3	Burnham	S	0	0	1	Triang	all	logit	~1												
+3	Burnham	p	1	-1	0	Triang	all	logit	~1												
+3	Burnham	r	0	0	0	Triang	all	logit	~1												
+3	Burnham	F	0	-1	1	Triang	all	logit	~1												
+4	Known	S	0	0	1	Square	all	logit	~1												
+5	Closed	p	0	0	0	Square	all	logit	~1	FALSE	c										
+5	Closed	c	1	-1	0	Square	all	logit			p										
+5	Closed	f0	0	1		Square	all	log	~1												
+7	Robust	S	0	-1	1	Triang	all	logit	~1					FALSE							
+7	Robust	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE							
+7	Robust	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE							
+7	Robust	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+7	Robust	c	1	-1	0	Square	all	logit			p			TRUE							
+7	Robust	f0	0			Square	all	log	~session					TRUE							
+8	Barker	S	0	0	1	Triang	all	logit	~1												
+8	Barker	p	1	-1	0	Triang	all	logit	~1												
+8	Barker	r	0	0	0	Triang	all	logit	~1												
+8	Barker	R	0	0	0	Triang	all	logit	~1	FALSE	RPrime										
+8	Barker	RPrime	0	0	0	Triang	all	logit			R										
+8	Barker	F	0	-1	1	Triang	all	logit	~1	FALSE	FPrime										
+8	Barker	FPrime	0	-2	0	Triang	all	logit			F										
+9	Multistrata	S	0	-1	1	Triang	all	logit	~stratum						TRUE						
+9	Multistrata	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
+9	Multistrata	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+10	Brownie	S	0	-1	1	Triang	all	logit	~1												
+10	Brownie	f	0	0	0	Triang	all	logit	~1												
+11	Jolly	Phi	0	-1	1	Square	all	logit	~1												
+11	Jolly	p	0	0	0	Square	all	logit	~1												
+11	Jolly	Lambda	0	-1	1	Square	all	log	~1												
+11	Jolly	N	0	1		Square	all	log	~1												
+12	Huggins	p	0	0	0	Square	all	logit	~1	FALSE	c										
+12	Huggins	c	1	-1	0	Square	all	logit			p										
+13	RDHuggins	S	0	-1	1	Triang	all	logit	~1					FALSE							
+13	RDHuggins	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE							
+13	RDHuggins	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE							
+13	RDHuggins	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+13	RDHuggins	c	1	-1	0	Square	all	logit			p			TRUE							
+14	Pradel	Gamma	0	-1	1	Square	all	logit	~1												
+14	Pradel	p	0	-1	0	Square	all	logit	~1												
+15	Pradsen	Phi	0	-1	1	Square	all	logit	~1												
+15	Pradsen	p	0	0	0	Square	all	logit	~1												
+15	Pradsen	Gamma	0	-1	1	Square	all	logit	~1												
+16	Pradlambda	Phi	0	-1	1	Square	all	logit	~1												
+16	Pradlambda	p	0	0	0	Square	all	logit	~1												
+16	Pradlambda	Lambda	0	-1	1	Square	all	log	~1												
+17	Pradrec	Phi	0	-1	1	Square	all	logit	~1												
+17	Pradrec	p	0	0	0	Square	all	logit	~1												
+17	Pradrec	f	0	-1		Square	all	log	~1												
+18	RDBarker	S	0	0	1	Triang	all	logit	~1					FALSE							
+18	RDBarker	r	0	0	0	Triang	all	logit	~1					FALSE							
+18	RDBarker	R	0	0	0	Triang	all	logit	~1					FALSE							
+18	RDBarker	RPrime	0	0	0	Triang	all	logit	~1					FALSE							
+18	RDBarker	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE							
+18	RDBarker	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE							
+18	RDBarker	F	0	-1	1	Triang	all	logit	~1					FALSE							
+18	RDBarker	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+18	RDBarker	c	1	-1	0	Square	all	logit			p			TRUE							
+18	RDBarker	f0	0			Square	all	log	~session					TRUE							
+19	POPAN	Phi	0	-1	1	Square	all	logit	~1												
+19	POPAN	p	0	0	0	Square	all	logit	~1												
+19	POPAN	pent	1	-1	0	Square	all	mlogit	~1												
+19	POPAN	N	0	1		Square	all	log	~1									TRUE			
+21	MSLiveDead	S	0	0	1	Triang	all	logit	~1						TRUE						
+21	MSLiveDead	p	1	-1	0	Triang	all	logit	~1						TRUE						
+21	MSLiveDead	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+21	MSLiveDead	r	0	0	0	Triang	all	logit	~1						TRUE						
+22	HetClosed	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+22	HetClosed	p	0	1	0	Square	all	logit	~1			TRUE	0								
+22	HetClosed	f0	0	1		Square	all	log	~1			FALSE									
+23	FullHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+23	FullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0								
+23	FullHet	c	1	-1	0	Square	all	logit			p	TRUE	0								
+23	FullHet	f0	0	1		Square	all	log	~1			FALSE									
+24	Nest	S	0	-1	1	Square	all	logit	~1												
+25	HugHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+25	HugHet	p	0	1	0	Square	all	logit	~1			TRUE	0								
+26	HugFullHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+26	HugFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0								
+26	HugFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0								
+27	Occupancy	p	0	0	0	Square	all	logit	~1												
+27	Occupancy	Psi	0	1		Square	all	logit	~1												
+28	RDOccupPE	Psi	0	0		Square	all	logit	~1					FALSE							
+28	RDOccupPE	Epsilon	0	-1		Square	all	logit	~1					FALSE							
+28	RDOccupPE	p	0	0	0	Square	all	logit	~1					TRUE							
+29	RDOccupPG	Psi	0	0		Square	all	logit	~1					FALSE							
+29	RDOccupPG	Gamma	0	-1		Square	all	logit	~1					FALSE							
+29	RDOccupPG	p	0	0	0	Square	all	logit	~1					TRUE							
+30	RDOccupEG	Psi	0	1		Square	all	logit	~1					FALSE							
+30	RDOccupEG	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE							
+30	RDOccupEG	Gamma	0	-1		Square	all	logit			Epsilon			FALSE							
+30	RDOccupEG	p	0	0	0	Square	all	logit	~1					TRUE							
+31	LinkBarker	Phi	0	-1	1	Square	all	logit	~1												
+31	LinkBarker	p	0	0	0	Square	all	logit	~1												
+31	LinkBarker	f	0	-1		Square	all	log	~1												
+32	ORDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+32	ORDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+32	ORDMS	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE						
+32	ORDMS	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE						
+32	ORDMS	p	0	0	0	Square	all	logit	~1					TRUE	TRUE						
+33	CRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+33	CRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+33	CRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE	TRUE						
+33	CRDMS	c	1	-1	0	Square	all	logit			p			TRUE	TRUE						
+33	CRDMS	f0	0			Square	all	log	~session					TRUE	TRUE						
+34	HCRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+34	HCRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+34	HCRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE	TRUE						
+34	HCRDMS	c	1	-1	0	Square	all	logit			p			TRUE	TRUE						
+35	HetRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+35	HetRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+35	HetRDMS	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE						
+35	HetRDMS	p	0		0	Square	all	logit	~1			TRUE	0	TRUE	TRUE						
+35	HetRDMS	f0	0			Square	all	log	~-1+stratum:session			FALSE		TRUE	TRUE						
+36	FHetRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+36	FHetRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+36	FHetRDMS	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE						
+36	FHetRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE	TRUE						
+36	FHetRDMS	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE	TRUE						
+36	FHetRDMS	f0	0			Square	all	log	~-1+stratum:session			FALSE		TRUE	TRUE						
+37	HHetRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+37	HHetRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+37	HHetRDMS	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE						
+37	HHetRDMS	p	0		0	Square	all	logit	~1			TRUE	0	TRUE	TRUE						
+38	HFHetRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+38	HFHetRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+38	HFHetRDMS	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE						
+38	HFHetRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE	TRUE						
+38	HFHetRDMS	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE	TRUE						
+39	RDHet	S	0	-1	1	Triang	all	logit	~1					FALSE							
+39	RDHet	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE							
+39	RDHet	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE							
+39	RDHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+39	RDHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+39	RDHet	f0	0			Square	all	log	~session			FALSE		TRUE							
+40	RDFullHet	S	0	-1	1	Triang	all	logit	~1					FALSE							
+40	RDFullHet	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE							
+40	RDFullHet	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE							
+40	RDFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+40	RDFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+40	RDFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+40	RDFullHet	f0	0			Square	all	log	~session			FALSE		TRUE							
+41	RDHHet	S	0	-1	1	Triang	all	logit	~1					FALSE							
+41	RDHHet	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE							
+41	RDHHet	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE							
+41	RDHHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+41	RDHHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+42	RDHFHet	S	0	-1	1	Triang	all	logit	~1					FALSE							
+42	RDHFHet	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE							
+42	RDHFHet	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE							
+42	RDHFHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+42	RDHFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+42	RDHFHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+43	RDBarkHug	S	0	0	1	Triang	all	logit	~1					FALSE							
+43	RDBarkHug	r	0	0	0	Triang	all	logit	~1					FALSE							
+43	RDBarkHug	R	0	0	0	Triang	all	logit	~1					FALSE							
+43	RDBarkHug	RPrime	0	0	0	Triang	all	logit	~1					FALSE							
+43	RDBarkHug	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE							
+43	RDBarkHug	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE							
+43	RDBarkHug	F	0	-1	1	Triang	all	logit	~1					FALSE							
+43	RDBarkHug	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+43	RDBarkHug	c	1	-1	0	Square	all	logit			p			TRUE							
+44	RDBarkHet	S	0	0	1	Triang	all	logit	~1					FALSE							
+44	RDBarkHet	r	0	0	0	Triang	all	logit	~1					FALSE							
+44	RDBarkHet	R	0	0	0	Triang	all	logit	~1					FALSE							
+44	RDBarkHet	RPrime	0	0	0	Triang	all	logit	~1					FALSE							
+44	RDBarkHet	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE							
+44	RDBarkHet	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE							
+44	RDBarkHet	F	0	-1	1	Triang	all	logit	~1					FALSE							
+44	RDBarkHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+44	RDBarkHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+44	RDBarkHet	f0	0			Square	all	log	~session					TRUE							
+45	RDBarkFHet	S	0	0	1	Triang	all	logit	~1					FALSE							
+45	RDBarkFHet	r	0	0	0	Triang	all	logit	~1					FALSE							
+45	RDBarkFHet	R	0	0	0	Triang	all	logit	~1					FALSE							
+45	RDBarkFHet	RPrime	0	0	0	Triang	all	logit	~1					FALSE							
+45	RDBarkFHet	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE							
+45	RDBarkFHet	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE							
+45	RDBarkFHet	F	0	-1	1	Triang	all	logit	~1					FALSE							
+45	RDBarkFHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+45	RDBarkFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+45	RDBarkFHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+45	RDBarkFHet	f0	0			Square	all	log	~session					TRUE							
+46	RDBarkHHet	S	0	0	1	Triang	all	logit	~1					FALSE							
+46	RDBarkHHet	r	0	0	0	Triang	all	logit	~1					FALSE							
+46	RDBarkHHet	R	0	0	0	Triang	all	logit	~1					FALSE							
+46	RDBarkHHet	RPrime	0	0	0	Triang	all	logit	~1					FALSE							
+46	RDBarkHHet	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE							
+46	RDBarkHHet	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE							
+46	RDBarkHHet	F	0	-1	1	Triang	all	logit	~1					FALSE							
+46	RDBarkHHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+46	RDBarkHHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+47	RDBarkHFHet	S	0	0	1	Triang	all	logit	~1					FALSE							
+47	RDBarkHFHet	r	0	0	0	Triang	all	logit	~1					FALSE							
+47	RDBarkHFHet	R	0	0	0	Triang	all	logit	~1					FALSE							
+47	RDBarkHFHet	RPrime	0	0	0	Triang	all	logit	~1					FALSE							
+47	RDBarkHFHet	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE							
+47	RDBarkHFHet	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE							
+47	RDBarkHFHet	F	0	-1	1	Triang	all	logit	~1					FALSE							
+47	RDBarkHFHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+47	RDBarkHFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+47	RDBarkHFHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+67	RDPdGClosed	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+67	RDPdGClosed	Gamma	0	-1	1	Square	all	logit	~1					FALSE							
+67	RDPdGClosed	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+67	RDPdGClosed	c	1	-1	0	Square	all	logit			p			TRUE							
+67	RDPdGClosed	f0	0			Square	all	log	~session					TRUE							
+68	RDPdGHuggins	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+68	RDPdGHuggins	Gamma	0	-1	1	Square	all	logit	~1					FALSE							
+68	RDPdGHuggins	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+68	RDPdGHuggins	c	1	-1	0	Square	all	logit			p			TRUE							
+69	RDPdGHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+69	RDPdGHet	Gamma	0	-1	1	Square	all	logit	~1					FALSE							
+69	RDPdGHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+69	RDPdGHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+69	RDPdGHet	f0	0			Square	all	log	~session					TRUE							
+70	RDPdGFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+70	RDPdGFullHet	Gamma	0	-1	1	Square	all	logit	~1					FALSE							
+70	RDPdGFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+70	RDPdGFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+70	RDPdGFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+70	RDPdGFullHet	f0	0			Square	all	log	~session			FALSE		TRUE							
+71	RDPdGHugHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+71	RDPdGHugHet	Gamma	0	-1	1	Square	all	logit	~1					FALSE							
+71	RDPdGHugHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+71	RDPdGHugHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+72	RDPdGHugFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+72	RDPdGHugFullHet	Gamma	0	-1	1	Square	all	logit	~1					FALSE							
+72	RDPdGHugFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+72	RDPdGHugFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+72	RDPdGHugFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+79	RDPdLClosed	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+79	RDPdLClosed	Lambda	0	-1	1	Square	all	log	~1					FALSE							
+79	RDPdLClosed	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+79	RDPdLClosed	c	1	-1	0	Square	all	logit			p			TRUE							
+79	RDPdLClosed	f0	0			Square	all	log	~session					TRUE							
+80	RDPdLHuggins	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+80	RDPdLHuggins	Lambda	0	-1	1	Square	all	log	~1					FALSE							
+80	RDPdLHuggins	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+80	RDPdLHuggins	c	1	-1	0	Square	all	logit			p			TRUE							
+81	RDPdLHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+81	RDPdLHet	Lambda	0	-1	1	Square	all	log	~1					FALSE							
+81	RDPdLHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+81	RDPdLHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+81	RDPdLHet	f0	0			Square	all	log	~session					TRUE							
+82	RDPdLFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+82	RDPdLFullHet	Lambda	0	-1	1	Square	all	log	~1					FALSE							
+82	RDPdLFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+82	RDPdLFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+82	RDPdLFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+82	RDPdLFullHet	f0	0			Square	all	log	~session			FALSE		TRUE							
+83	RDPdLHugHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+83	RDPdLHugHet	Lambda	0	-1	1	Square	all	log	~1					FALSE							
+83	RDPdLHugHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+83	RDPdLHugHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+84	RDPdLHugFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+84	RDPdLHugFullHet	Lambda	0	-1	1	Square	all	log	~1					FALSE							
+84	RDPdLHugFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+84	RDPdLHugFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+84	RDPdLHugFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+91	RDPdfClosed	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+91	RDPdfClosed	f	0	-1	1	Square	all	log	~1					FALSE							
+91	RDPdfClosed	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+91	RDPdfClosed	c	1	-1	0	Square	all	logit			p			TRUE							
+91	RDPdfClosed	f0	0			Square	all	log	~session					TRUE							
+92	RDPdfHuggins	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+92	RDPdfHuggins	f	0	-1	1	Square	all	log	~1					FALSE							
+92	RDPdfHuggins	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+92	RDPdfHuggins	c	1	-1	0	Square	all	logit			p			TRUE							
+93	RDPdfHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+93	RDPdfHet	f	0	-1	1	Square	all	log	~1					FALSE							
+93	RDPdfHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+93	RDPdfHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+93	RDPdfHet	f0	0			Square	all	log	~session					TRUE							
+94	RDPdfFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+94	RDPdfFullHet	f	0	-1	1	Square	all	log	~1					FALSE							
+94	RDPdfFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+94	RDPdfFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+94	RDPdfFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+94	RDPdfFullHet	f0	0			Square	all	log	~session			FALSE		TRUE							
+95	RDPdfHugHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+95	RDPdfHugHet	f	0	-1	1	Square	all	log	~1					FALSE							
+95	RDPdfHugHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+95	RDPdfHugHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE							
+96	RDPdfHugFullHet	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+96	RDPdfHugFullHet	f	0	-1	1	Square	all	log	~1					FALSE							
+96	RDPdfHugFullHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+96	RDPdfHugFullHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE							
+96	RDPdfHugFullHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE							
+103	ORDPdMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+103	ORDPdMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+103	ORDPdMS	Gamma	0	-1	1	Square	all	logit	~1					FALSE	TRUE	TRUE	-1				
+103	ORDPdMS	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE						
+103	ORDPdMS	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE						
+103	ORDPdMS	p	0	0	0	Square	all	logit	~1					TRUE	TRUE						
+104	CRDMSOHug	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+104	CRDMSOHug	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+104	CRDMSOHug	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+104	CRDMSOHug	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE	TRUE						
+104	CRDMSOHug	c	1	-1	0	Square	all	logit			p			TRUE	TRUE						
+105	CRDMSOHet	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+105	CRDMSOHet	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+105	CRDMSOHet	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+105	CRDMSOHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE						
+105	CRDMSOHet	p	0		0	Square	all	logit	~1			TRUE	0	TRUE	TRUE						
+106	CRDMSOFHet	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+106	CRDMSOFHet	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+106	CRDMSOFHet	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+106	CRDMSOFHet	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE	TRUE						
+106	CRDMSOFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0	TRUE	TRUE						
+106	CRDMSOFHet	c	1	-1	0	Square	all	logit			p	TRUE	0	TRUE	TRUE						
+107	OccupHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+107	OccupHet	p	0	0	0	Square	all	logit	~1			TRUE	0								
+107	OccupHet	Psi	0	1		Square	all	logit	~1												
+108	RDOccupHetPE	Psi	0	0		Square	all	logit	~1					FALSE							
+108	RDOccupHetPE	Epsilon	0	-1		Square	all	logit	~1					FALSE							
+108	RDOccupHetPE	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+108	RDOccupHetPE	p	0	0	0	Square	all	logit	~1			TRUE	0	TRUE							
+109	RDOccupHetPG	Psi	0	0		Square	all	logit	~1					FALSE							
+109	RDOccupHetPG	Gamma	0	-1		Square	all	logit	~1					FALSE							
+109	RDOccupHetPG	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+109	RDOccupHetPG	p	0	0	0	Square	all	logit	~1			TRUE	0	TRUE							
+110	RDOccupHetEG	Psi	0	1		Square	all	logit	~1					FALSE							
+110	RDOccupHetEG	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE							
+110	RDOccupHetEG	Gamma	0	-1		Square	all	logit			Epsilon			FALSE							
+110	RDOccupHetEG	pi	0		0	Square	all	logit	~1			TRUE	-1	TRUE							
+110	RDOccupHetEG	p	0	0	0	Square	all	logit	~1			TRUE	0	TRUE							
+111	OccupRNPoisson	r	0	1		Square	all	logit	~1												
+111	OccupRNPoisson	Lambda	0	1		Square	all	log	~1												
+112	OccupRNNegBin	r	0	1		Square	all	logit	~1												
+112	OccupRNNegBin	Lambda	0	1		Square	all	log	~1												
+112	OccupRNNegBin	VarAdd	0	1		Square	all	log	~1												
+113	2SpecOccup	PsiAB	0	1		Square	all	logit	~1												
+113	2SpecOccup	PsiA	0	1		Square	all	logit	~1	FALSE	PsiB										
+113	2SpecOccup	PsiB	0	1		Square	all	logit			PsiA										
+113	2SpecOccup	pA	0	0	0	Square	all	logit	~1	FALSE	pB										
+113	2SpecOccup	pB	0	0	0	Square	all	logit			pA										
+113	2SpecOccup	rAB	0	0	0	Square	all	logit	~1												
+113	2SpecOccup	rAb	0	0	0	Square	all	logit	~1	FALSE	raB										
+113	2SpecOccup	raB	0	0	0	Square	all	logit			rAb										
+114	LogitNormalMR	p	0	0	0	Square	all	logit	~1					TRUE							
+114	LogitNormalMR	sigma	0		0	Square	all	log	~session					TRUE							
+114	LogitNormalMR	N	0			Square	all	log	~session					TRUE							
+115	PoissonMR	alpha	0	0	0	Square	all	log	~1												
+115	PoissonMR	sigma	0	0	0	Square	all	log	~1												
+115	PoissonMR	U	0	0	0	Square	all	log	~1												
+115	PoissonMR	Phi	0	-1	1	Triang	all	logit	~1												
+115	PoissonMR	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime										
+115	PoissonMR	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime										
+116	MSOccupancy	Psi1	0	1		Square	all	logit	~1												
+116	MSOccupancy	Psi2	0	1		Square	all	logit	~1												
+116	MSOccupancy	p1	0	0	0	Square	all	logit	~1	FALSE	p2										
+116	MSOccupancy	p2	0	0	0	Square	all	logit			p1										
+116	MSOccupancy	Delta	0	0	1	Square	all	logit	~1												
+117	OccupRPoisson	r	0	1		Square	all	logit	~1												
+117	OccupRPoisson	Lambda	0	1		Square	all	log	~1												
+118	OccupRNegBin	r	0	1		Square	all	logit	~1												
+118	OccupRNegBin	Lambda	0	1		Square	all	log	~1												
+118	OccupRNegBin	VarAdd	0	1		Square	all	log	~1												
+119	ORDMSState	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+119	ORDMSState	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+119	ORDMSState	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+119	ORDMSState	pent	1	-1	0	Square	all	mlogit	~1					TRUE	TRUE						
+119	ORDMSState	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE						
+119	ORDMSState	p	0	0	0	Square	all	logit	~1					TRUE	TRUE						
+120	IELogitNormalMR	p	0	0	0	Square	all	logit	~1					TRUE							
+120	IELogitNormalMR	sigma	0		0	Square	all	log	~session					TRUE							
+120	IELogitNormalMR	Nbar	0			Square	all	log	~session					TRUE							
+120	IELogitNormalMR	alpha	0	-1	0	Square	all	identity	~1					TRUE							
+120	IELogitNormalMR	Nstar	0			Square	all	log	~session					TRUE							
+121	RDMSMisClass	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+121	RDMSMisClass	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum					FALSE	TRUE	TRUE					
+121	RDMSMisClass	pi	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+121	RDMSMisClass	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+121	RDMSMisClass	p	0	0	0	Square	all	logit	~1					TRUE	TRUE						
+121	RDMSMisClass	Delta	0	0	0	Square	all	logit	~1					TRUE	TRUE						
+123	MultScalOcc	Psi	0	1		Square	all	logit	~1					FALSE							
+123	MultScalOcc	Theta	0	0		Square	all	logit	~1					FALSE							
+123	MultScalOcc	p	0	0	0	Square	all	logit	~1					TRUE					FALSE		
+124	RDMSOccRepro	Phi0	1	0	0	Square	all	logit	~1			FALSE		FALSE	FALSE		0				
+124	RDMSOccRepro	Psi	1	-1	0	Square	all	logit	~1			FALSE		FALSE	TRUE					0	
+124	RDMSOccRepro	R	1	-1	0	Square	all	logit	~1			FALSE		FALSE	TRUE	TRUE				02	
+124	RDMSOccRepro	p	0	0	0	Square	all	logit	~1			FALSE		TRUE	TRUE					1	
+124	RDMSOccRepro	Delta	1	0	0	Square	all	logit	~1			FALSE		TRUE	TRUE	TRUE				22	
+125	RDMSOccupancy	Phi0	1	0	0	Square	all	logit	~1			FALSE		FALSE	FALSE						
+125	RDMSOccupancy	Psi	1	-1	0	Square	all	mlogit	~-1+stratum:tostratum			FALSE		FALSE	TRUE	TRUE					
+125	RDMSOccupancy	p	0	0	0	Square	all	mlogit	~-1+stratum:tostratum			FALSE		TRUE	TRUE	TRUE				12	
+126	RDMSOpenMisClass	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+126	RDMSOpenMisClass	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum					FALSE	TRUE	TRUE					
+126	RDMSOpenMisClass	pi	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+126	RDMSOpenMisClass	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+126	RDMSOpenMisClass	p	0	0	0	Square	all	logit	~1					TRUE	TRUE						
+126	RDMSOpenMisClass	Delta	0	0	0	Square	all	logit	~1					TRUE	TRUE						
+126	RDMSOpenMisClass	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE						
+126	RDMSOpenMisClass	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE						
+127	Densitypc	p	0	0	0	Square	all	logit	~1	FALSE	c										
+127	Densitypc	c	1	-1	0	Square	all	logit			p										
+127	Densitypc	ptilde	0	1		Square	all	logit	~1												
+128	DensityHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+128	DensityHet	p	0	1	0	Square	all	logit	~1			TRUE	0								
+128	DensityHet	ptilde	0	1		Square	all	logit	~1												
+129	DensityFHet	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+129	DensityFHet	p	0	0	0	Square	all	logit	~1	FALSE	c	TRUE	0								
+129	DensityFHet	c	1	-1	0	Square	all	logit			p	TRUE	0								
+129	DensityFHet	ptilde	0	1		Square	all	logit	~1												
+130	CJSMixture	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+130	CJSMixture	Phi	0	-1	1	STriang	all	logit	~mixture			TRUE	0								
+130	CJSMixture	p	1	-1	0	STriang	all	logit	~mixture			TRUE	0								
+131	PradSenMix	Phi	0	-1	1	Square	all	logit	~1												
+131	PradSenMix	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+131	PradSenMix	p	0	0	0	Square	all	logit	~mixture			TRUE	0								
+131	PradSenMix	Gamma	0	-1	1	Square	all	logit	~1												
+132	PradLambdaMix	Phi	0	-1	1	Square	all	logit	~1												
+132	PradLambdaMix	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+132	PradLambdaMix	p	0	0	0	Square	all	logit	~mixture			TRUE	0								
+132	PradLambdaMix	Lambda	0	-1	1	Square	all	log	~1												
+133	PradelRecMix	Phi	0	-1	1	Square	all	logit	~1												
+133	PradelRecMix	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+133	PradelRecMix	p	0	0	0	Square	all	logit	~mixture			TRUE	0								
+133	PradelRecMix	f	0	-1		Square	all	log	~1												
+134	LinkBarkMix	Phi	0	-1	1	Square	all	logit	~1												
+134	LinkBarkMix	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+134	LinkBarkMix	p	0	0	0	Square	all	logit	~mixture			TRUE	0								
+134	LinkBarkMix	f	0	-1		Square	all	log	~1												
+135	CJSRandom	sigmaphi	0	1		Square	all	log	~1												
+135	CJSRandom	Phi	0	-1	1	Triang	all	logit	~1												
+135	CJSRandom	sigmap	0	1		Square	all	log	~1												
+135	CJSRandom	p	1	-1	0	Triang	all	logit	~1												
+136	LinkBarkRan	sigmaphi	0	1	0	Square	all	log	~1												
+136	LinkBarkRan	Phi	0	-1	1	Square	all	logit	~1												
+136	LinkBarkRan	sigmap	0	1	0	Square	all	log	~1												
+136	LinkBarkRan	p	0	0	0	Square	all	logit	~1												
+136	LinkBarkRan	sigmaf	0	1	0	Square	all	log	~1												
+136	LinkBarkRan	f	0	-1		Square	all	log	~1												
+137	2SpecConOccup	PsiA	0	1		Square	all	logit	~1												
+137	2SpecConOccup	PsiBA	0	1		Square	all	logit	~1	FALSE	PsiBa										
+137	2SpecConOccup	PsiBa	0	1		Square	all	logit			PsiBA										
+137	2SpecConOccup	pA	0	0	0	Square	all	logit	~1	FALSE	pB										
+137	2SpecConOccup	pB	0	0	0	Square	all	logit			pA										
+137	2SpecConOccup	rA	0	0	0	Square	all	logit	~1												
+137	2SpecConOccup	rBA	0	0	0	Square	all	logit	~1	FALSE	rBa										
+137	2SpecConOccup	rBa	0	0	0	Square	all	logit			rBA										
+138	BurnhamLDRE	sigmaS	0	1		Square	all	log	~1												
+138	BurnhamLDRE	S	0	0	1	Triang	all	logit	~1												
+138	BurnhamLDRE	sigmap	0	1		Square	all	log	~1												
+138	BurnhamLDRE	p	1	-1	0	Triang	all	logit	~1												
+138	BurnhamLDRE	sigmar	0	1		Square	all	log	~1												
+138	BurnhamLDRE	r	0	0	0	Triang	all	logit	~1												
+138	BurnhamLDRE	sigmaF	0	1		Square	all	log	~1												
+138	BurnhamLDRE	F	0	-1	1	Triang	all	logit	~1												
+139	PMDead	pi	0	1	0	Square	all	logit	~1			TRUE	-1								
+139	PMDead	S	0	0	1	STriang	all	logit	~mixture			TRUE	0								
+139	PMDead	r	0	0	0	Triang	all	logit	~1												
+140	REDead	sigmaS	0	1		Square	all	log	~1												
+140	REDead	S	0	0	1	Triang	all	logit	~1												
+140	REDead	sigmar	0	1		Square	all	log	~1												
+140	REDead	r	0	0	0	Triang	all	logit	~1												
+141	RD2SpGEConOcc	PsiA	0	1		Square	all	logit	~1					FALSE							
+141	RD2SpGEConOcc	PsiBA	0	1		Square	all	logit	~1	FALSE	PsiBa			FALSE							
+141	RD2SpGEConOcc	PsiBa	0	1		Square	all	logit			PsiBA			FALSE							
+141	RD2SpGEConOcc	GammaA	0	-1		Square	all	logit			EpsilonA			FALSE							
+141	RD2SpGEConOcc	GammaB	0	-1		Square	all	logit			EpsilonB			FALSE							
+141	RD2SpGEConOcc	GammaAB	0	-1		Square	all	logit			EpsilonAB			FALSE							
+141	RD2SpGEConOcc	GammaBA	0	-1		Square	all	logit			EpsilonBA			FALSE							
+141	RD2SpGEConOcc	EpsilonA	0	-1		Square	all	logit	~1	FALSE	GammaA			FALSE							
+141	RD2SpGEConOcc	EpsilonB	0	-1		Square	all	logit	~1	FALSE	GammaB			FALSE							
+141	RD2SpGEConOcc	EpsilonAB	0	-1		Square	all	logit	~1	FALSE	GammaAB			FALSE							
+141	RD2SpGEConOcc	EpsilonBA	0	-1		Square	all	logit	~1	FALSE	GammaBA			FALSE							
+141	RD2SpGEConOcc	pA	0	0	0	Square	all	logit	~1	FALSE	pB			TRUE							
+141	RD2SpGEConOcc	pB	0	0	0	Square	all	logit			pA			TRUE							
+141	RD2SpGEConOcc	rA	0	0	0	Square	all	logit	~1					TRUE							
+141	RD2SpGEConOcc	rBA	0	0	0	Square	all	logit	~1	FALSE	rBa			TRUE							
+141	RD2SpGEConOcc	rBa	0	0	0	Square	all	logit			rBA			TRUE							
+142	RDMSOpenMCSeas	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+142	RDMSOpenMCSeas	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum					FALSE	TRUE	TRUE					
+142	RDMSOpenMCSeas	pi	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+142	RDMSOpenMCSeas	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+142	RDMSOpenMCSeas	p	0	0	0	Square	all	logit	~1					TRUE	TRUE						
+142	RDMSOpenMCSeas	Delta	0	0	0	Triang	all	logit	~1					TRUE	TRUE						
+142	RDMSOpenMCSeas	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE						
+142	RDMSOpenMCSeas	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE						
+142	RDMSOpenMCSeas	alpha	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE						
+142	RDMSOpenMCSeas	c	0	-1	1	Triang	all	logit	~1					TRUE	TRUE						
+144	OccRelClos	p	0	0	0	Square	all	logit	~1												
+144	OccRelClos	Psi	0	1		Square	all	logit	~1												
+144	OccRelClos	pent	1	-1	0	Square	all	mlogit	~1												
+144	OccRelClos	d	0	-1	0	Square	all	logit	~1												
+145	HugginsRE	p	0	0	0	Square	all	logit	~1	FALSE	c										
+145	HugginsRE	c	1	-1	0	Square	all	logit			p										
+145	HugginsRE	sigmap	0	1		Square	all	log	~1												
+146	RDHugginsRE	S	0	-1	1	Triang	all	logit	~1					FALSE							
+146	RDHugginsRE	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime			FALSE							
+146	RDHugginsRE	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime			FALSE							
+146	RDHugginsRE	sigmap	0			Square	all	log	~1					TRUE							
+146	RDHugginsRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+146	RDHugginsRE	c	1	-1	0	Square	all	logit			p			TRUE							
+147	HRECRDMS	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+147	HRECRDMS	Psi	0	-1	0	Triang	all	mlogit	~stratum:tostratum					FALSE	TRUE	TRUE					
+147	HRECRDMS	sigmap	0			Square	all	log	~1					TRUE	TRUE						
+147	HRECRDMS	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE	TRUE						
+147	HRECRDMS	c	1	-1	0	Square	all	logit			p			TRUE	TRUE						
+148	RDPdGHugRE	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+148	RDPdGHugRE	Gamma	0	-1	1	Square	all	logit	~1					FALSE							
+148	RDPdGHugRE	sigmap	0			Square	all	log	~1					TRUE							
+148	RDPdGHugRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+148	RDPdGHugRE	c	1	-1	0	Square	all	logit			p			TRUE							
+149	RDPdLHugRE	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+149	RDPdLHugRE	Lambda	0	-1	1	Square	all	log	~1					FALSE							
+149	RDPdLHugRE	sigmap	0			Square	all	log	~1					TRUE							
+149	RDPdLHugRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+149	RDPdLHugRE	c	1	-1	0	Square	all	logit			p			TRUE							
+150	RDPdfHugRE	Phi	0	-1	1	Square	all	logit	~1					FALSE							
+150	RDPdfHugRE	f	0	-1	1	Square	all	log	~1					FALSE							
+150	RDPdfHugRE	sigmap	0			Square	all	log	~1					TRUE							
+150	RDPdfHugRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+150	RDPdfHugRE	c	1	-1	0	Square	all	logit			p			TRUE							
+151	OccupancyRE	sigmap	0	1		Square	all	log	~1												
+151	OccupancyRE	p	0	0	0	Square	all	logit	~1												
+151	OccupancyRE	Psi	0	1		Square	all	logit	~1												
+152	RDOccupREPE	Psi	0	0		Square	all	logit	~1					FALSE							
+152	RDOccupREPE	Epsilon	0	-1		Square	all	logit	~1					FALSE							
+152	RDOccupREPE	sigmap	0			Square	all	log	~1					TRUE							
+152	RDOccupREPE	p	0	0	0	Square	all	logit	~1					TRUE							
+153	RDOccupREPG	Psi	0	0		Square	all	logit	~1					FALSE							
+153	RDOccupREPG	Gamma	0	-1		Square	all	logit	~1					FALSE							
+153	RDOccupREPG	sigmap	0			Square	all	log	~1					TRUE							
+153	RDOccupREPG	p	0	0	0	Square	all	logit	~1					TRUE							
+154	RDOccupREEG	Psi	0	1		Square	all	logit	~1					FALSE							
+154	RDOccupREEG	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE							
+154	RDOccupREEG	Gamma	0	-1		Square	all	logit			Epsilon			FALSE							
+154	RDOccupREEG	sigmap	0			Square	all	log	~1					TRUE							
+154	RDOccupREEG	p	0	0	0	Square	all	logit	~1					TRUE							
+155	KnownRE	sigmaS	0	1		Square	all	log	~1												
+155	KnownRE	S	0	0	1	Square	all	logit	~1												
+156	OccupancyFP	p10	0	0	0	Square	all	logit	~1												
+156	OccupancyFP	p11	0	0	0	Square	all	logit	~1												
+156	OccupancyFP	b	0	0	0	Square	all	logit	~1												
+156	OccupancyFP	Psi	0	1		Square	all	logit	~1												
+157	RDOccupFPEG	Psi	0	1		Square	all	logit	~1					FALSE							
+157	RDOccupFPEG	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE							
+157	RDOccupFPEG	Gamma	0	-1		Square	all	logit			Epsilon			FALSE							
+157	RDOccupFPEG	p10	0	0	0	Square	all	logit	~1					TRUE							
+157	RDOccupFPEG	p11	0	0	0	Square	all	logit	~1					TRUE							
+157	RDOccupFPEG	b	0	0	0	Square	all	logit	~1					TRUE							
+158	UnIdLogitNormalMR	p	0	0	0	Square	all	logit	~1					TRUE							
+158	UnIdLogitNormalMR	sigma	0		0	Square	all	log	~session					TRUE							
+158	UnIdLogitNormalMR	N	0			Square	all	log	~session					TRUE							
+158	UnIdLogitNormalMR	r	0	0	0	Square	all	logit	~1					TRUE							
+159	UnIdIELogitNormalMR	p	0	0	0	Square	all	logit	~1					TRUE							
+159	UnIdIELogitNormalMR	sigma	0		0	Square	all	log	~session					TRUE							
+159	UnIdIELogitNormalMR	Nbar	0			Square	all	log	~session					TRUE							
+159	UnIdIELogitNormalMR	alpha	0	-1	0	Square	all	identity	~1					TRUE							
+159	UnIdIELogitNormalMR	Nstar	0			Square	all	log	~session					TRUE							
+159	UnIdIELogitNormalMR	r	0	0	0	Square	all	logit	~1					TRUE							
+160	UnIdPoissonMR	alpha	0	0	0	Square	all	log	~1												
+160	UnIdPoissonMR	sigma	0	0	0	Square	all	log	~1												
+160	UnIdPoissonMR	U	0	0	0	Square	all	log	~1												
+160	UnIdPoissonMR	Phi	0	-1	1	Triang	all	logit	~1												
+160	UnIdPoissonMR	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime										
+160	UnIdPoissonMR	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime										
+160	UnIdPoissonMR	r	0	0	0	Square	all	logit	~1												
+161	DensityRanpc	sigmap	0	1		Square	all	log	~1												
+161	DensityRanpc	p	0	0	0	Square	all	logit	~1	FALSE	c										
+161	DensityRanpc	c	1	-1	0	Square	all	logit			p										
+161	DensityRanpc	ptilde	0	1		Square	all	logit	~1												
+162	RDBarkHRE	S	0	0	1	Triang	all	logit	~1					FALSE							
+162	RDBarkHRE	r	0	0	0	Triang	all	logit	~1					FALSE							
+162	RDBarkHRE	R	0	0	0	Triang	all	logit	~1					FALSE							
+162	RDBarkHRE	RPrime	0	0	0	Triang	all	logit	~1					FALSE							
+162	RDBarkHRE	aDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	aPrime			FALSE							
+162	RDBarkHRE	aPrime	2	-2	0	Triang	all	logit			aDoublePrime			FALSE							
+162	RDBarkHRE	F	0	-1	1	Triang	all	logit	~1					FALSE							
+162	RDBarkHRE	sigmap	0			Square	all	log	~1					TRUE							
+162	RDBarkHRE	p	0	0	0	Square	all	logit	~1	FALSE	c			TRUE							
+162	RDBarkHRE	c	1	-1	0	Square	all	logit			p			TRUE							
+171	ZiUnIdPoissonMRwithin	alpha	0	0	0	Square	all	log	~1												
+171	ZiUnIdPoissonMRwithin	sigma	0	0	0	Square	all	log	~1												
+171	ZiUnIdPoissonMRwithin	U	0	0	0	Square	all	log	~1												
+171	ZiUnIdPoissonMRwithin	Phi	0	-1	1	Triang	all	logit	~1												
+171	ZiUnIdPoissonMRwithin	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime										
+171	ZiUnIdPoissonMRwithin	GammaPrime	0	-1	0	Triang	all	logit			GammaDoublePrime										
+171	ZiUnIdPoissonMRwithin	r	0	0	0	Square	all	logit	~1												
+171	ZiUnIdPoissonMRwithin	w	0	0	0	Square	all	logit	~1												
+171	ZiUnIdPoissonMRwithin	g	0	0	0	Square	all	logit	~1												
+172	PoissonMRacross	alpha	0	0	0	Square	all	log	~1												
+172	PoissonMRacross	sigma	0	0	0	Square	all	log	~1												
+172	PoissonMRacross	U	0	0	0	Square	all	log	~1												
+172	PoissonMRacross	Phi	0	-1	1	Triang	all	logit	~1												
+172	PoissonMRacross	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime										
+172	PoissonMRacross	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime										
+173	UnIdPoissonMRacross	alpha	0	0	0	Square	all	log	~1												
+173	UnIdPoissonMRacross	sigma	0	0	0	Square	all	log	~1												
+173	UnIdPoissonMRacross	U	0	0	0	Square	all	log	~1												
+173	UnIdPoissonMRacross	Phi	0	-1	1	Triang	all	logit	~1												
+173	UnIdPoissonMRacross	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime										
+173	UnIdPoissonMRacross	GammaPrime	2	-2	0	Triang	all	logit			GammaDoublePrime										
+173	UnIdPoissonMRacross	r	0	0	0	Square	all	logit	~1												
+174	ZiUnIdPoissonMRacross	alpha	0	0	0	Square	all	log	~1												
+174	ZiUnIdPoissonMRacross	sigma	0	0	0	Square	all	log	~1												
+174	ZiUnIdPoissonMRacross	U	0	0	0	Square	all	log	~1												
+174	ZiUnIdPoissonMRacross	Phi	0	-1	1	Triang	all	logit	~1												
+174	ZiUnIdPoissonMRacross	GammaDoublePrime	0	-1	0	Triang	all	logit	~1	FALSE	GammaPrime										
+174	ZiUnIdPoissonMRacross	GammaPrime	0	-1	0	Triang	all	logit			GammaDoublePrime										
+174	ZiUnIdPoissonMRacross	r	0	0	0	Square	all	logit	~1												
+174	ZiUnIdPoissonMRacross	w	0	0	0	Square	all	logit	~1												
+174	ZiUnIdPoissonMRacross	g	0	0	0	Square	all	logit	~1												
+175	RDMultScalOcc	Psi	0	1		Square	all	logit	~1					FALSE							
+175	RDMultScalOcc	Epsilon	0	-1		Square	all	logit	~1	FALSE	Gamma			FALSE							
+175	RDMultScalOcc	Gamma	0	-1		Square	all	logit			Epsilon			FALSE							
+175	RDMultScalOcc	Theta	0	0		Square	all	logit	~1					TRUE							
+175	RDMultScalOcc	p	0	0	0	Square	all	logit	~1					TRUE					FALSE		
+176	MSBarker	S	0	0	1	Triang	all	logit	~stratum						TRUE						
+176	MSBarker	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+176	MSBarker	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
+176	MSBarker	R	0	0	0	Triang	all	logit	~stratum	FALSE	RPrime				TRUE						
+176	MSBarker	RPrime	0	0	0	Triang	all	logit	~stratum		R				TRUE						
+176	MSBarker	r	0	0	0	Triang	all	logit	~stratum						TRUE						
+176	MSBarker	Delta	1	-1	1	Triang	all	logit	~stratum						TRUE						
+176	MSBarker	rho	0	0	1	Triang	all	logit	~stratum	FALSE	rhoPrime				TRUE						
+176	MSBarker	rhoPrime	0	0	1	Triang	all	logit	~stratum		rho				TRUE						
+176	MSBarker	b	0	0	1	Triang	all	logit	~stratum						TRUE						
+176	MSBarker	pi	0	0	1	Square	all	mlogit	~1						TRUE		1				
+177	NSpeciesOcc	f	0	1		Square	all	logit	~1			TRUE	0								
+177	NSpeciesOcc	p	0	0	0	Square	all	logit	~1			TRUE	0								
+178	HidMarkov	S	0	-1	1	Triang	all	logit	~stratum						TRUE						
+178	HidMarkov	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
+178	HidMarkov	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+178	HidMarkov	pi	0	0		Square	all	mlogit	~1						TRUE		1				TRUE
+178	HidMarkov	Delta	1	-1	0	Triang	all	mlogit	~1						TRUE						TRUE
+179	MSUncBarker	S	0	0	1	Triang	all	logit	~stratum						TRUE						
+179	MSUncBarker	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+179	MSUncBarker	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
+179	MSUncBarker	R	0	0	0	Triang	all	logit	~stratum	FALSE	RPrime				TRUE						
+179	MSUncBarker	RPrime	0	0	0	Triang	all	logit			R				TRUE						
+179	MSUncBarker	r	0	0	0	Triang	all	logit	~stratum						TRUE						
+179	MSUncBarker	Delta	1	-1	1	Triang	all	mlogit	~stratum						TRUE						TRUE
+179	MSUncBarker	rho	0	0	1	Triang	all	mlogit	~stratum	FALSE	rhoPrime				TRUE						TRUE
+179	MSUncBarker	rhoPrime	0	0	1	Triang	all	mlogit			rho				TRUE						TRUE
+179	MSUncBarker	b	0	0	1	Triang	all	mlogit	~stratum						TRUE						TRUE
+179	MSUncBarker	pi	0	0	1	Square	all	mlogit	~1						TRUE						TRUE
+180	MSUnc2Barker	S	0	0	1	Triang	all	logit	~stratum						TRUE						
+180	MSUnc2Barker	Psi	0	0	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+180	MSUnc2Barker	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
+180	MSUnc2Barker	R	0	0	0	Triang	all	logit	~stratum	FALSE	RPrime				TRUE						
+180	MSUnc2Barker	RPrime	0	0	0	Triang	all	logit			R				TRUE						
+180	MSUnc2Barker	r	0	0	0	Triang	all	logit	~stratum						TRUE						
+180	MSUnc2Barker	Delta	1	-1	1	Triang	all	mlogit	~stratum						TRUE						TRUE
+180	MSUnc2Barker	rho	0	0	1	Triang	all	mlogit	~stratum	FALSE	rhoPrime				TRUE						TRUE
+180	MSUnc2Barker	rhoPrime	0	0	1	Triang	all	mlogit			rho				TRUE						TRUE
+180	MSUnc2Barker	b	0	0	1	Triang	all	mlogit	~stratum						TRUE						TRUE
+180	MSUnc2Barker	pi	0	0	1	Square	all	mlogit	~1						TRUE						TRUE
+181	Multistate2RE	sigmaS	0	1		Square	all	log	~stratum						TRUE						
+181	Multistate2RE	S	0	-1	1	Triang	all	logit	~stratum						TRUE						
+181	Multistate2RE	sigmap	0	1		Square	all	log	~stratum						TRUE						
+181	Multistate2RE	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
+181	Multistate2RE	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+182	Multistate3RE	sigmaS	0	1		Square	all	log	~stratum						TRUE						
+182	Multistate3RE	S	0	-1	1	Triang	all	logit	~stratum						TRUE						
+182	Multistate3RE	sigmap	0	1		Square	all	log	~stratum						TRUE						
+182	Multistate3RE	p	1	-1	0	Triang	all	logit	~stratum						TRUE						
+182	Multistate3RE	sigmaPsi	0	1		Square	all	log	~-1+stratum:tostratum						TRUE	TRUE					
+182	Multistate3RE	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+183	MSJollySeber	S	0	-1	1	Triang	all	logit	~stratum						TRUE						
+183	MSJollySeber	p	0	0	0	Triang	all	logit	~stratum						TRUE						
+183	MSJollySeber	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+183	MSJollySeber	pent	1	-1	0	Square	all	mlogit	~1						TRUE						
+183	MSJollySeber	pi	0	1		Square	all	mlogit	~1						TRUE		1				
+184	RDMSOpenMCSeas2	S	0	-1	1	Triang	all	logit	~stratum					FALSE	TRUE						
+184	RDMSOpenMCSeas2	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum					FALSE	TRUE	TRUE					
+184	RDMSOpenMCSeas2	pi	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+184	RDMSOpenMCSeas2	Omega	0	0		Square	all	mlogit	~1					FALSE	TRUE		1				
+184	RDMSOpenMCSeas2	p	0	0	0	Triang	all	logit	~1					TRUE	TRUE						
+184	RDMSOpenMCSeas2	Delta	0	0	0	Triang	all	logit	~1					TRUE	TRUE						
+184	RDMSOpenMCSeas2	pent	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE						
+184	RDMSOpenMCSeas2	Phi	0	-1	1	Triang	all	logit	~1					TRUE	TRUE						
+184	RDMSOpenMCSeas2	alpha	0	-1	0	Square	all	mlogit	~1					TRUE	TRUE						
+184	RDMSOpenMCSeas2	c	0	-1	1	Triang	all	logit	~1					TRUE	TRUE						
+185	HMMMSJollySeber	S	0	-1	1	Triang	all	logit	~stratum						TRUE						
+185	HMMMSJollySeber	p	0	0	0	Triang	all	logit	~stratum						TRUE						
+185	HMMMSJollySeber	Psi	0	-1	0	Triang	all	mlogit	~-1+stratum:tostratum						TRUE	TRUE					
+185	HMMMSJollySeber	pent	1	-1	0	Square	all	mlogit	~1						TRUE						
+185	HMMMSJollySeber	pi	0	1		Square	all	mlogit	~1						TRUE		1				
+185	HMMMSJollySeber	Delta	1	0	0	Triang	all	mlogit	~1						TRUE						TRUE
 				

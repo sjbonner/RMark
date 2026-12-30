@@ -51,11 +51,22 @@ function(model,nocc,mixtures=1)
 	model_definitions=read.delim(fdir,header=TRUE,
 	     colClasses=c("numeric","character","character",rep("logical",3),rep("numeric",3),rep("logical",5),"character"))
 	model_definitions$derived=ifelse(model_definitions$nDerived == "0", FALSE,TRUE)
-	model_def=model_definitions[model_definitions$model==model,]	
-    if(nrow(model_def)==0)
+	model_def=NULL
+	if(is.numeric(model))
+	  model_def=model_definitions[model_definitions$MarkNumber==model,]	
+	else
+	  if(any(model_definitions$model==model))
+	     model_def=model_definitions[model_definitions$model==model,]
+	  else
+	    if(any(model_definitions$etype==model))
+	      model_def=model_definitions[model_definitions$etype==model,]
+    if(is.null(model_def))
     {
-      cat(" Valid model names are\n",paste(model_definitions$model,collapse=","))
-      stop("Invalid model name = ",model)
+      cat("Valid model numbers are:",paste("1 to",max(model_definitions$MarkN),sep=" "))
+      validnames=c(model_definitions$model,model_definitions$etype)
+      validnames=sort(unique(validnames))
+      cat("\nValid model names are\n",paste(validnames,collapse="\n"))
+      stop("Invalid model name/number = ",model)
     }
     if(mixtures==1) 
 		model_def$mixtures=model_def$default.mixtures

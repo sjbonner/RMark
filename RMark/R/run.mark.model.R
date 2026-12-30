@@ -94,16 +94,6 @@ delete=FALSE,external=FALSE,threads=-1)
   modname=substitute(model)
   if(!is.null(model$output))
      stop("Model ",modname," has already been run.")
-#
-# Simplify model structure
-#
-#  if(!is.null(model$simplify)) model=simplify.pim.structure(model)
-#
-# Run mark.exe to do the analysis; assumed to be in normal location in which Mark is installed unless
-# the variable MarkPath has been defined
-# 24 Aug 05; save all files and give names mark###.*
-#  9 Jan 06; use specified name if given
-#
   if(!is.null(filename))
   {
 	  basefile=filename
@@ -147,6 +137,8 @@ delete=FALSE,external=FALSE,threads=-1)
     intern=FALSE
     runstring=paste(" threads= ",threads," ",sep="")
   }
+  rterm=FALSE
+  if(.Platform$GUI[1]%in%c("RTerm","X11","Tk","AQUA","unknown"))rterm=TRUE
 # Windows operating system
   if(os=="mingw32")
   {
@@ -157,17 +149,26 @@ delete=FALSE,external=FALSE,threads=-1)
 		   return(NULL)
 	   }
 	   if(RunMark)
-        status=system(paste(markpath, " i=",inputfile," o=", outfile,
- 	                  " v=",vcvfile, " r=",resfile, runstring,sep = ""),intern=intern)
+	     if(rterm)
+	         status=system(paste(markpath, " i=",inputfile," o=", outfile,
+ 	                  " v=",vcvfile, " r=",resfile, runstring,sep = ""),intern=intern,ignore.stderr=TRUE)
+	     else
+	       status=system(paste(markpath, " i=",inputfile," o=", outfile,
+	                           " v=",vcvfile, " r=",resfile, runstring,sep = ""),intern=intern)
    } else
 # Non Windows operating systems
    {
     if(!exists("MarkPath"))MarkPath=""
     if(RunMark)
+      if(rterm)
          status=system(paste("mark i=",inputfile," o=", outfile,
-            " v=", vcvfile," r=",resfile, runstring,sep = ""),intern=intern)
+            " v=", vcvfile," r=",resfile, runstring,sep = ""),intern=intern,ignore.stderr=TRUE)
+      else
+         status=system(paste("mark i=",inputfile," o=", outfile,
+                            " v=", vcvfile," r=",resfile, runstring,sep = ""),intern=intern)
+      
    }
- if(file.exists("fort.0"))unlink("fort.0")
+  if(file.exists("fort.0"))unlink("fort.0")
 #
 # Read in the output file
 #
@@ -178,7 +179,7 @@ delete=FALSE,external=FALSE,threads=-1)
 #
 # Check if MARK run was successful
 #
-  if(intern)
+  if(intern&!rterm)
   {
     if(any(grepl("STOP ERROR",status,ignore.case=FALSE,fixed=TRUE)))
     {
@@ -190,7 +191,9 @@ delete=FALSE,external=FALSE,threads=-1)
   {
     if(any(grepl("ERROR",out,ignore.case=FALSE,fixed=TRUE)))
     {
-      stop("\n***Error encountered in MARK. Run not successful.***\n")
+      cat("\n***Error encountered in MARK. Run not successful. Output shown below.***\n")
+      errline=grepl("ERROR",out,ignore.case=FALSE,fixed=TRUE)
+      stop(paste(out[errline],sep="\n"))
     }
   }
 #
