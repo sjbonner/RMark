@@ -24,10 +24,15 @@ export(collect.model.names)
 export(collect.models)
 export(compute.Sn)
 export(compute.real)
+export(compute_median_chat)
 export(convert.inp)
 export(covariate.predictions)
+export(create.data)
 export(create.mark.mcmc)
 export(create.model.list)
+export(create.ms.data)
+export(create.nonstate.data)
+export(create_dlabels)
 export(create_markpath)
 export(deltamethod.special)
 export(export.MARK)
@@ -37,19 +42,26 @@ export(extract.indices)
 export(fill.covariates)
 export(find.covariates)
 export(find.possible.transitions)
+export(get.MS.releases)
 export(get.real)
+export(get_beta_values)
+export(get_releases)
 export(import.chdata)
 export(load.model)
 export(logitCI)
+export(logit_from_real)
 export(make.design.data)
 export(make.mark.model)
+export(make.simmark.model)
 export(make.time.factor)
 export(mark)
 export(mark.wrapper)
 export(mark.wrapper.parallel)
 export(mata.wald)
+export(median_chat)
 export(merge.mark)
 export(merge_design.covariates)
+export(mlogit_from_real)
 export(model.average)
 export(model.table)
 export(nat.surv)
@@ -61,17 +73,22 @@ export(print.summary.mark)
 export(process.ch)
 export(process.data)
 export(readMarkVcv)
+export(readSimData)
 export(release.gof)
 export(remove.mark)
 export(rerun.mark)
 export(restore)
 export(run.mark.model)
 export(run.models)
+export(run.simmark.model)
 export(search.output.files)
 export(setup.model)
 export(setup.parameters)
+export(sim.convert.inp)
+export(simmark)
 export(splitCH)
 export(store)
+export(summarize.simmark)
 export(summary.mark)
 export(summary_ch)
 export(transition.pairs)
@@ -82,10 +99,15 @@ import(coda)
 import(matrixcalc)
 import(msm)
 import(parallel)
+importFrom(graphics,
+  lines,
+  points
+)
 importFrom(stats,
   as.formula,
   coef,
   formula,
+  glm,
   median,
   model.matrix,
   optim,
@@ -96,7 +118,8 @@ importFrom(stats,
   qchisq,
   qnorm,
   terms,
-  uniroot
+  uniroot,
+  var
 )
 importFrom(utils,
   read.delim,
